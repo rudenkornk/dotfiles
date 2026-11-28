@@ -8,6 +8,7 @@ let
     ast-grep-outline = "${pkgs.custom.ast-grep-skill}/share/skills/ast-grep-outline";
     human-in-the-way = "${pkgs.custom.human-in-the-way}/share/skills/human-in-the-way";
     playwright-cli = "${pkgs.custom.playwright-cli}/share/skills/playwright-cli";
+    teacher = "${pkgs.custom.teacher}/share/skills/teacher";
   };
   openspecSkills = pkgs.lib.genAttrs pkgs.custom.openspec.skills (
     name: "${pkgs.custom.openspec}/share/skills/${name}"

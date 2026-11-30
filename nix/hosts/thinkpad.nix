@@ -36,10 +36,11 @@ in
         vpl-gpu-rt
       ];
 
-      logitech.wireless = {
-        enable = true;
-        enableGraphical = true;
-      };
+      logitech.wireless.enable = true;
+    };
+
+    programs = {
+      solaar.enable = true;
     };
 
     services.fstrim.enable = true;

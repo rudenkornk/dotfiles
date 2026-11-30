@@ -163,8 +163,10 @@ def sudo_mkdir(
     return sudo_python(
         [
             "-c",
-            "import sys; from pathlib import Path; "
-            "Path(sys.argv[1]).mkdir(parents=sys.argv[2] == '1', exist_ok=sys.argv[3] == '1')",
+            (
+                "import sys; from pathlib import Path; "
+                "Path(sys.argv[1]).mkdir(parents=sys.argv[2] == '1', exist_ok=sys.argv[3] == '1')"
+            ),
             path,
             str(int(parents)),
             str(int(exist_ok)),

@@ -7,7 +7,7 @@
     k9s
     kubectl
     kubernetes
-    minikube
+    (lib.lowPrio minikube) # Prefer standalone kubectl over minikube's kubectl alias.
     molecule
     postgresql
     terraform

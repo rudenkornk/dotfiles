@@ -1,7 +1,7 @@
 _: {
   programs.carapace = {
     enable = true;
-    ignoreCase = true;
+    environment.CARAPACE_MATCH = true;
     enableBashIntegration = true;
     enableFishIntegration = false;
     enableNushellIntegration = true;

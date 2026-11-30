@@ -4,7 +4,6 @@
   fetchurl,
   autoPatchelfHook,
   makeBinaryWrapper,
-  fuse,
   corp,
 }:
 
@@ -34,17 +33,14 @@ stdenv.mkDerivation {
   '';
 
   installPhase = ''
-    mkdir -p $out/libexec
+    mkdir -p $out/libexec/arc-bin
     cp arc $out/libexec/.arc-wrapped
+    ln -s /run/wrappers/bin/fusermount3 $out/libexec/arc-bin/fusermount
   '';
 
   postFixup = ''
-    # `arc mount` shells out to bare `fusermount`, which must be the setuid-root wrapper
-    # (NixOS provides one at `/run/wrappers/bin/fusermount`) to be able to perform the mount syscall.
-    # Use `--suffix` rather than `--prefix` so that wrapper takes precedence over the plain,
-    # non-setuid `fusermount` from this `fuse` package, which is kept only as a fallback.
     makeWrapper $out/libexec/.arc-wrapped $out/bin/arc \
-      --suffix PATH : ${lib.makeBinPath [ fuse ]}
+      --prefix PATH : $out/libexec/arc-bin
   '';
 
   meta = {

@@ -3,12 +3,14 @@
 pkg:
 builtins.any (prefix: lib.hasPrefix prefix (lib.getName pkg)) [
   # nvidia-related stuff.
+  "cccl"
   "cuda-"
   "cuda_"
   "cudnn"
   "libcu"
   "libnpp"
   "libnvjitlink"
+  "libnvvm"
   "nvidia-"
 
   # Printer drivers.

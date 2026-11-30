@@ -18,7 +18,6 @@ in
       (locallib.with_secrets { pkg = aider-chat-full; })
       (locallib.with_secrets { pkg = amazon-q-cli; })
       (locallib.with_secrets { pkg = cursor-cli; })
-      (locallib.with_secrets { pkg = gemini-cli; })
       (locallib.with_secrets { pkg = github-copilot-cli; })
       (locallib.with_secrets { pkg = grok-cli; })
       (locallib.with_secrets { pkg = pi-coding-agent; })

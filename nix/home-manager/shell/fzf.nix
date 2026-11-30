@@ -48,7 +48,7 @@ let
 
     export FZF_DEFAULT_COMMAND=${lib.escapeShellArg fd1}
     ${lib.getExe pkgs.fzf} \
-      ${lib.concatStringsSep " " config.programs.fzf.fileWidgetOptions} \
+      ${lib.concatStringsSep " " config.programs.fzf.fileWidget.options} \
       --with-shell '${lib.getExe pkgs.bash} -c' \
       --bind 'enter:become(nvim {+})'
   '';
@@ -110,8 +110,7 @@ let
 
   # ── ctrl-o: nix-search-tv ────────────────────────────────────────────────
 
-  # TODO: remove unstable after nixos-26.11
-  nsBin = lib.getExe pkgs.unstable.nix-search-tv;
+  nsBin = lib.getExe pkgs.nix-search-tv;
 
   nsScript = pkgs.writeShellScript "fzf-ns" ''
     set -euo pipefail
@@ -290,7 +289,7 @@ in
       enable = true;
       enableBashIntegration = true;
       enableFishIntegration = true;
-      # enableNushellIntegration = true; # TODO: enable after 26.11.
+      enableNushellIntegration = true;
       enableZshIntegration = true;
 
       defaultOptions = [
@@ -310,7 +309,8 @@ in
         "--input-label=' Input '"
       ];
 
-      historyWidgetOptions = [
+      historyWidget.command = "";
+      historyWidget.options = [
         "--prompt='  > '"
         "--scheme=history"
         "--preview='${historyPreview} {}'"
@@ -319,8 +319,8 @@ in
         "--preview-window='down,5,wrap,<1(down,5,wrap)'"
       ];
 
-      fileWidgetCommand = fd1;
-      fileWidgetOptions = [
+      fileWidget.command = fd1;
+      fileWidget.options = [
         "--read0"
         "--prompt='${h1}'"
         "--preview='${fdPreview} {}'"

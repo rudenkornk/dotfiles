@@ -53,7 +53,7 @@ start = [
 accordion = false
 accordion_direction = "end"
 enabled = true
-fill = "surface_variant"
+fill = "surface_container"
 id = "g1"
 members = [
   "workspaces",
@@ -65,7 +65,7 @@ padding = 6.0
 accordion = false
 accordion_direction = "end"
 enabled = true
-fill = "surface_variant"
+fill = "surface_container"
 id = "g2"
 members = [
   "cpu",
@@ -207,15 +207,8 @@ wifi = false
 [plugin_settings."alexander/screen-toolkit"]
 panel-mode = "legacy"
 
-[plugin_settings."noctalia/screen_recorder"]
-color_range = "full"
-directory = "~/Downloads/recordings"
-
 [plugin_settings."noctalia/wallhaven"]
 download_dir = "~/Downloads/Wallpapers"
-
-[plugin_settings."yuuto/calculator"]
-precision = 8
 
 [plugins]
 auto_update = "all"
@@ -363,10 +356,6 @@ enabled = true
 
 [widget.battery]
 display_mode = "graphic"
-
-[widget.calculator]
-show_bar_value = true
-type = "yuuto/calculator:bar"
 
 [widget.clock]
 font_family = "JetBrainsMono Nerd Font"

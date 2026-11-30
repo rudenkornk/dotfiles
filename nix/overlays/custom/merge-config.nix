@@ -2,6 +2,7 @@ final: _prev:
 
 let
   python = final.python3.withPackages (ps: [
+    ps.click
     ps.lark
     ps.ruamel-yaml
     ps.tomlkit

@@ -239,21 +239,28 @@ on = [
   "<Esc>",
 ]
 run = "escape"
-desc = "Clear the filter, or hide the help"
+desc = "Enter normal mode, or hide help menu"
 
 [[help.keymap]]
 on = [
   "<C-[>",
 ]
 run = "escape"
-desc = "Clear the filter, or hide the help"
+desc = "Enter normal mode, or hide help menu"
 
 [[help.keymap]]
 on = [
   "<C-c>",
 ]
 run = "close"
-desc = "Hide the help"
+desc = "Close help menu"
+
+[[help.keymap]]
+on = [
+  "<Enter>",
+]
+run = "close --submit"
+desc = "Close help menu and run selected action(s)"
 
 [[help.keymap]]
 on = [
@@ -285,17 +292,24 @@ desc = "Next line"
 
 [[help.keymap]]
 on = [
-  "f",
+  "<C-p>",
 ]
-run = "filter"
-desc = "Filter help items"
+run = "arrow prev"
+desc = "Previous line"
+
+[[help.keymap]]
+on = [
+  "<C-n>",
+]
+run = "arrow next"
+desc = "Next line"
 
 [[help.keymap]]
 on = [
   "<C-с>",
 ]
 run = "close"
-desc = "Hide the help"
+desc = "Close help menu"
 
 [[help.keymap]]
 on = [
@@ -313,10 +327,17 @@ desc = "Next line"
 
 [[help.keymap]]
 on = [
-  "а",
+  "<C-з>",
 ]
-run = "filter"
-desc = "Filter help items"
+run = "arrow prev"
+desc = "Previous line"
+
+[[help.keymap]]
+on = [
+  "<C-т>",
+]
+run = "arrow next"
+desc = "Next line"
 
 [[input.keymap]]
 on = [
@@ -480,7 +501,7 @@ desc = "Move back to the start of the current or previous word"
 on = [
   "B",
 ]
-run = "backward --far"
+run = "backward wide"
 desc = "Move back to the start of the current or previous WORD"
 
 [[input.keymap]]
@@ -494,7 +515,7 @@ desc = "Move forward to the start of the next word"
 on = [
   "W",
 ]
-run = "forward --far"
+run = "forward wide"
 desc = "Move forward to the start of the next WORD"
 
 [[input.keymap]]
@@ -508,35 +529,35 @@ desc = "Move forward to the end of the current or next word"
 on = [
   "E",
 ]
-run = "forward --far --end-of-word"
+run = "forward wide --end-of-word"
 desc = "Move forward to the end of the current or next WORD"
 
 [[input.keymap]]
 on = [
   "<A-b>",
 ]
-run = "backward"
+run = "backward lean"
 desc = "Move back to the start of the current or previous word"
 
 [[input.keymap]]
 on = [
   "<A-f>",
 ]
-run = "forward --end-of-word"
+run = "forward lean --end-of-word"
 desc = "Move forward to the end of the current or next word"
 
 [[input.keymap]]
 on = [
   "<C-Left>",
 ]
-run = "backward"
+run = "backward lean"
 desc = "Move back to the start of the current or previous word"
 
 [[input.keymap]]
 on = [
   "<C-Right>",
 ]
-run = "forward --end-of-word"
+run = "forward lean --end-of-word"
 desc = "Move forward to the end of the current or next word"
 
 [[input.keymap]]
@@ -777,6 +798,48 @@ desc = "Redo the last operation"
 
 [[input.keymap]]
 on = [
+  "k",
+]
+run = "recall -1"
+desc = "Recall previous input"
+
+[[input.keymap]]
+on = [
+  "j",
+]
+run = "recall 1"
+desc = "Recall next input"
+
+[[input.keymap]]
+on = [
+  "<Up>",
+]
+run = "recall -1"
+desc = "Recall previous input"
+
+[[input.keymap]]
+on = [
+  "<Down>",
+]
+run = "recall 1"
+desc = "Recall next input"
+
+[[input.keymap]]
+on = [
+  "<C-p>",
+]
+run = "recall -1"
+desc = "Recall previous input"
+
+[[input.keymap]]
+on = [
+  "<C-n>",
+]
+run = "recall 1"
+desc = "Recall next input"
+
+[[input.keymap]]
+on = [
   "~",
 ]
 run = "help"
@@ -916,7 +979,7 @@ desc = "Move back to the start of the current or previous word"
 on = [
   "И",
 ]
-run = "backward --far"
+run = "backward wide"
 desc = "Move back to the start of the current or previous WORD"
 
 [[input.keymap]]
@@ -930,7 +993,7 @@ desc = "Move forward to the start of the next word"
 on = [
   "Ц",
 ]
-run = "forward --far"
+run = "forward wide"
 desc = "Move forward to the start of the next WORD"
 
 [[input.keymap]]
@@ -944,21 +1007,21 @@ desc = "Move forward to the end of the current or next word"
 on = [
   "У",
 ]
-run = "forward --far --end-of-word"
+run = "forward wide --end-of-word"
 desc = "Move forward to the end of the current or next WORD"
 
 [[input.keymap]]
 on = [
   "<A-и>",
 ]
-run = "backward"
+run = "backward lean"
 desc = "Move back to the start of the current or previous word"
 
 [[input.keymap]]
 on = [
   "<A-а>",
 ]
-run = "forward --end-of-word"
+run = "forward lean --end-of-word"
 desc = "Move forward to the end of the current or next word"
 
 [[input.keymap]]
@@ -1127,6 +1190,34 @@ on = [
 run = "redo"
 desc = "Redo the last operation"
 
+[[input.keymap]]
+on = [
+  "л",
+]
+run = "recall -1"
+desc = "Recall previous input"
+
+[[input.keymap]]
+on = [
+  "о",
+]
+run = "recall 1"
+desc = "Recall next input"
+
+[[input.keymap]]
+on = [
+  "<C-з>",
+]
+run = "recall -1"
+desc = "Recall previous input"
+
+[[input.keymap]]
+on = [
+  "<C-т>",
+]
+run = "recall 1"
+desc = "Recall next input"
+
 [[mgr.keymap]]
 on = [
   "?",
@@ -1248,6 +1339,35 @@ desc = "Next file"
 
 [[mgr.keymap]]
 on = [
+  "g",
+  "g",
+]
+run = "arrow top"
+desc = "Go to top"
+
+[[mgr.keymap]]
+on = [
+  "G",
+]
+run = "arrow bot"
+desc = "Go to bottom"
+
+[[mgr.keymap]]
+on = [
+  "<Home>",
+]
+run = "arrow top"
+desc = "Go to top"
+
+[[mgr.keymap]]
+on = [
+  "<End>",
+]
+run = "arrow bot"
+desc = "Go to bottom"
+
+[[mgr.keymap]]
+on = [
   "<S-PageUp>",
 ]
 run = "arrow -50%"
@@ -1273,21 +1393,6 @@ on = [
 ]
 run = "arrow 100%"
 desc = "Move cursor down one page"
-
-[[mgr.keymap]]
-on = [
-  "g",
-  "g",
-]
-run = "arrow top"
-desc = "Go to top"
-
-[[mgr.keymap]]
-on = [
-  "G",
-]
-run = "arrow bot"
-desc = "Go to bottom"
 
 [[mgr.keymap]]
 on = [
@@ -1504,6 +1609,13 @@ desc = "Create a file (ends with / for directories)"
 
 [[mgr.keymap]]
 on = [
+  "A",
+]
+run = "bulk_create"
+desc = "Bulk create files"
+
+[[mgr.keymap]]
+on = [
   "r",
 ]
 run = "rename --cursor=before_ext"
@@ -1619,6 +1731,14 @@ on = [
   "c",
 ]
 run = "copy path"
+desc = "Copy file path"
+
+[[mgr.keymap]]
+on = [
+  "c",
+  "C",
+]
+run = "copy url"
 desc = "Copy file URL"
 
 [[mgr.keymap]]
@@ -1626,7 +1746,15 @@ on = [
   "c",
   "d",
 ]
-run = "copy dirname"
+run = "copy dirpath"
+desc = "Copy directory path"
+
+[[mgr.keymap]]
+on = [
+  "c",
+  "D",
+]
+run = "copy dirurl"
 desc = "Copy directory URL"
 
 [[mgr.keymap]]
@@ -1809,7 +1937,7 @@ on = [
   "c",
 ]
 run = "cd ~/.config"
-desc = "Go ~/.config"
+desc = "Go to ~/.config"
 
 [[mgr.keymap]]
 on = [
@@ -1817,7 +1945,15 @@ on = [
   "d",
 ]
 run = "cd ~/Downloads"
-desc = "Go ~/Downloads"
+desc = "Go to ~/Downloads"
+
+[[mgr.keymap]]
+on = [
+  "g",
+  "t",
+]
+run = "plugin trash"
+desc = "Go to trash bin"
 
 [[mgr.keymap]]
 on = [
@@ -2211,6 +2347,13 @@ desc = "Create a file (ends with / for directories)"
 
 [[mgr.keymap]]
 on = [
+  "Ф",
+]
+run = "bulk_create"
+desc = "Bulk create files"
+
+[[mgr.keymap]]
+on = [
   "к",
 ]
 run = "rename --cursor=before_ext"
@@ -2305,6 +2448,14 @@ on = [
   "с",
 ]
 run = "copy path"
+desc = "Copy file path"
+
+[[mgr.keymap]]
+on = [
+  "с",
+  "С",
+]
+run = "copy url"
 desc = "Copy file URL"
 
 [[mgr.keymap]]
@@ -2312,7 +2463,15 @@ on = [
   "с",
   "в",
 ]
-run = "copy dirname"
+run = "copy dirpath"
+desc = "Copy directory path"
+
+[[mgr.keymap]]
+on = [
+  "с",
+  "В",
+]
+run = "copy dirurl"
 desc = "Copy directory URL"
 
 [[mgr.keymap]]
@@ -2488,7 +2647,7 @@ on = [
   "с",
 ]
 run = "cd ~/.config"
-desc = "Go ~/.config"
+desc = "Go to ~/.config"
 
 [[mgr.keymap]]
 on = [
@@ -2496,7 +2655,15 @@ on = [
   "в",
 ]
 run = "cd ~/Downloads"
-desc = "Go ~/Downloads"
+desc = "Go to ~/Downloads"
+
+[[mgr.keymap]]
+on = [
+  "п",
+  "е",
+]
+run = "plugin trash"
+desc = "Go to trash bin"
 
 [[mgr.keymap]]
 on = [

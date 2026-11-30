@@ -1,4 +1,11 @@
+Subject: Reopen the fingerprint device once after a disconnect
+
+Rebased on Noctalia v5.6.0 after the authorization retry patch.
+Upstream handles claim cleanup on stop; this also recovers during an active lock.
+See https://github.com/noctalia-dev/noctalia/issues/4473
+
 diff --git a/src/auth/fingerprint_authenticator.cpp b/src/auth/fingerprint_authenticator.cpp
+index 146f181..b369041 100644
 --- a/src/auth/fingerprint_authenticator.cpp
 +++ b/src/auth/fingerprint_authenticator.cpp
 @@ -81,9 +81,13 @@ FingerprintAuthenticator::FingerprintAuthenticator(SystemBus& bus) : m_bus(bus)
@@ -24,19 +31,18 @@ diff --git a/src/auth/fingerprint_authenticator.cpp b/src/auth/fingerprint_authe
    if (m_sleeping) {
      return;
    }
-@@ -121,10 +126,8 @@ void FingerprintAuthenticator::stop() {
-   m_active = false;
-   m_verifying = false;
+@@ -123,7 +128,9 @@ void FingerprintAuthenticator::stop() {
    m_claiming = false;
--  if (!m_abort) {
+   // Release even after verify-disconnected: fprintd also reports libfprint's recoverable TOO_HOT
+   // cutoff that way and keeps our claim until Release or until this long-lived connection closes.
+-  releaseDevice();
 +  if (!m_sleeping) {
-     releaseDevice();
--  } else {
--    m_device.reset();
-   }
++    releaseDevice();
++  }
  }
 
-@@ -306,11 +309,7 @@ void FingerprintAuthenticator::releaseDevice() {
+ bool FingerprintAuthenticator::createDeviceProxy() {
+@@ -308,11 +315,7 @@ void FingerprintAuthenticator::releaseDevice() {
  }
 
  void FingerprintAuthenticator::handleVerifyStatus(const std::string& result, bool done) {
@@ -49,7 +55,7 @@ diff --git a/src/auth/fingerprint_authenticator.cpp b/src/auth/fingerprint_authe
      return;
    }
 
-@@ -358,11 +357,25 @@ void FingerprintAuthenticator::handleVerifyStatus(const std::string& result, boo
+@@ -360,11 +363,25 @@ void FingerprintAuthenticator::handleVerifyStatus(const std::string& result, boo
      retryInPlace = true;
      emitStatus(i18n::tr("auth.fingerprint.remove-and-retry"), false);
      break;
@@ -77,6 +83,7 @@ diff --git a/src/auth/fingerprint_authenticator.cpp b/src/auth/fingerprint_authe
      stopVerify();
      ownsRestart = true;
 diff --git a/src/auth/fingerprint_authenticator.h b/src/auth/fingerprint_authenticator.h
+index 5d487cb..08ac635 100644
 --- a/src/auth/fingerprint_authenticator.h
 +++ b/src/auth/fingerprint_authenticator.h
 @@ -56,6 +56,7 @@ private:
@@ -88,8 +95,60 @@ diff --git a/src/auth/fingerprint_authenticator.h b/src/auth/fingerprint_authent
    int m_authorizationRetries = 0;
  };
 diff --git a/tests/fingerprint_authenticator_integration_test.cpp b/tests/fingerprint_authenticator_integration_test.cpp
+index 8b5a5a0..4f1caff 100644
 --- a/tests/fingerprint_authenticator_integration_test.cpp
 +++ b/tests/fingerprint_authenticator_integration_test.cpp
+@@ -151,9 +151,12 @@ namespace {
+     TimerManager::instance().tick();
+   }
+
+-  template <typename Predicate> void drainUntil(SystemBus& bus, Predicate&& predicate) {
++  template <typename Predicate> void drainUntil(SystemBus& bus, Predicate&& predicate, bool tickTimers = true) {
+     for (int attempt = 0; attempt < 2000; ++attempt) {
+-      pump(bus);
++      bus.processPendingEvents();
++      if (tickTimers) {
++        TimerManager::instance().tick();
++      }
+       if (std::invoke(predicate)) {
+         return;
+       }
+@@ -187,10 +190,9 @@ namespace {
+
+     // libfprint reports TOO_HOT (and PROTO/REMOVED) as verify-disconnected; fprintd keeps the claim.
+     fake.emitVerifyStatus("verify-disconnected", true);
+-    drainUntil(bus, [&] { return fake.calls("VerifyStop", self) == 1; });
+-    settle(bus);
+-    TEST_CHECK(fake.calls("VerifyStart", self) == 1); // a disconnect still does not re-arm verification
+-    TEST_CHECK(fake.owner() == self);                 // the claim is held until cleanup, as before
++    // Stop the authenticator before the deferred recovery can release the device.
++    drainUntil(bus, [&] { return fake.calls("VerifyStop", self) == 1; }, false);
++    TEST_CHECK(fake.owner() == self);
+
+     auth.stop();
+     TEST_CHECK(fake.accepted("Release", self) == 1);
+@@ -256,7 +258,7 @@ namespace {
+
+     armAndWaitForVerify(auth, bus, fake, self);
+     fake.emitVerifyStatus("verify-disconnected", true);
+-    drainUntil(bus, [&] { return fake.calls("VerifyStop", self) == 1; });
++    drainUntil(bus, [&] { return fake.calls("VerifyStop", self) == 1; }, false);
+     fake.removeDevice();
+
+     const auto begin = std::chrono::steady_clock::now();
+@@ -273,7 +275,7 @@ namespace {
+
+     armAndWaitForVerify(auth, bus, fake, self);
+     fake.emitVerifyStatus("verify-disconnected", true);
+-    drainUntil(bus, [&] { return fake.calls("VerifyStop", self) == 1; });
++    drainUntil(bus, [&] { return fake.calls("VerifyStop", self) == 1; }, false);
+     fake.dropBusName();
+
+     const auto begin = std::chrono::steady_clock::now();
+diff --git a/tests/fingerprint_authenticator_retry_test.cpp b/tests/fingerprint_authenticator_retry_test.cpp
+index a111ce3..d45fea9 100644
+--- a/tests/fingerprint_authenticator_retry_test.cpp
++++ b/tests/fingerprint_authenticator_retry_test.cpp
 @@ -63,10 +63,20 @@ namespace {
                  assert(finger == "any");
                  enqueue(Method::VerifyStart, std::move(result));

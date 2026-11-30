@@ -25,8 +25,8 @@ let
 
     # Secrets tooling for `updatekeys` and `bootstrap-crypto`.
     age-plugin-tpm
+    atuin
     sops
-    unstable.atuin # TODO(rudenkornk): change to stable in next 26.11 release.
 
     # Format & lint tools.
     fish
@@ -56,8 +56,8 @@ let
 
     # Config generation.
     custom.keymap-defaults
-    unstable.dua # TODO(rudenkornk): Switch to stable after NixOS 26.11.
-    unstable.lazygit # TODO(rudenkornk): Switch to stable after NixOS 26.11.
+    dua
+    lazygit
 
     # Install tools.
     disko

@@ -30,10 +30,11 @@ in
         };
       };
 
-      logitech.wireless = {
-        enable = true;
-        enableGraphical = true;
-      };
+      logitech.wireless.enable = true;
+    };
+
+    programs = {
+      solaar.enable = true;
     };
   };
 

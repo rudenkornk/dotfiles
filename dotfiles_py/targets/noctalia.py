@@ -34,7 +34,9 @@ def _extract_host_settings(settings: dict[str, Any]) -> dict[str, Any]:
     host_settings: dict[str, Any] = {}
     if "device" in settings.get("battery", {}):
         host_settings["battery"] = {"device": settings["battery"].pop("device")}
-    for section in ("dock", "lockscreen", "notification", "osd"):
+    if "monitor" in settings.get("dock", {}):
+        host_settings["dock"] = {"monitor": settings["dock"].pop("monitor")}
+    for section in ("lockscreen", "notification", "osd"):
         if "monitors" in settings.get(section, {}):
             host_settings[section] = {"monitors": settings[section].pop("monitors")}
     if "lockscreen_widgets" in settings:

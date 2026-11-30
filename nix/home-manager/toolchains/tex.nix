@@ -13,7 +13,7 @@
     python3Packages.kaleido
     python3Packages.plotly
     python3Packages.pylatexenc
-    texlive.combined.scheme-full
+    texliveFull
     texlivePackages.cm-unicode
     typst
   ];

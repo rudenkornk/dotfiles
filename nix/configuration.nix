@@ -29,11 +29,9 @@ in
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
   boot = {
-    initrd.systemd.enable = true;
-
     loader = {
       limine = {
         enable = true;
@@ -80,16 +78,8 @@ in
       ];
     };
     wireless = {
+      pkcs11.enable = true;
       enableHardening = false; # Allow usage of smart cards and TPM for wifi connections.
-      extraConfig = ''
-        # Note: this configuration is a no-op due to NetworkManager not passing it to wpa_supplicant.
-        # It is only specified here if any future upstream changes fix the problem.
-        # See `./nix/overlays/wpa_supplicant.nix` in this repo for details.
-
-        # Hint wpa_supplicant on where to search for hardware-keys providers.
-        pkcs11_engine_path=/run/current-system/sw/lib/engines/pkcs11.so
-        pkcs11_module_path=/run/current-system/sw/lib/libtpm2_pkcs11.so
-      '';
     };
   };
   local = {
@@ -318,11 +308,6 @@ in
       tpm2-pkcs11
     ];
     etc = {
-      # W/A for p11 tool not finding libtpm2.
-      "pkcs11/modules/libtpm2-pkcs11".text = ''
-        module: /run/current-system/sw/lib/libtpm2_pkcs11.so
-        critical: yes
-      '';
       # System-wide htop defaults. htop reads `/etc/htoprc` when a user has no
       # `~/.config/htop/htoprc`. Regular users get their own via home-manager,
       # so this covers root and any other config-less account.

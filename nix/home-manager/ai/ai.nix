@@ -10,10 +10,7 @@ let
     playwright-cli = "${pkgs.custom.playwright-cli}/share/skills/playwright-cli";
     teacher = "${pkgs.custom.teacher}/share/skills/teacher";
   };
-  openspecSkills = pkgs.lib.genAttrs pkgs.custom.openspec.skills (
-    name: "${pkgs.custom.openspec}/share/skills/${name}"
-  );
-  skills = { } // manualSkills // openspecSkills;
+  skills = { } // manualSkills;
 in
 {
   home = {
@@ -52,7 +49,6 @@ in
       (locallib.with_secrets { pkg = qwen-code; })
 
       mcp-nixos
-      custom.openspec
       custom.playwright-cli
     ];
   };

@@ -10,18 +10,20 @@
   "model_profiles": {
     "geeky-normal": {
       "models": [
-        { "model": "chatgpt-subscription/gpt-6-astra", "reasoning": "medium" },
         {
-          "model": "chatgpt-subscription/gpt-6.1-sol-fast",
+          "model": "chatgpt-subscription/gpt-6.2-astra",
           "reasoning": "medium",
         },
-        { "model": "chatgpt-subscription/gpt-6.1-sol", "reasoning": "medium" },
-        { "model": "chatgpt-subscription/gpt-5.6-sol", "reasoning": "medium" },
+        {
+          "model": "chatgpt-subscription/gpt-6.2-sol-fast",
+          "reasoning": "medium",
+        },
+        { "model": "chatgpt-subscription/gpt-6.2-sol", "reasoning": "medium" },
       ],
     },
     "geeky-heavy": {
       "models": [
-        { "model": "chatgpt-subscription/gpt-6-astra", "reasoning": "high" },
+        { "model": "chatgpt-subscription/gpt-6.2-astra", "reasoning": "high" },
       ],
     },
   },
@@ -35,11 +37,11 @@
       "reasoning": "low",
     },
     "plan-consultant": {
-      "model": "chatgpt-subscription/gpt-6-astra",
+      "model": "chatgpt-subscription/gpt-6.2-astra",
       "reasoning": "high",
     },
     "plan-reviewer": {
-      "model": "chatgpt-subscription/gpt-6-astra",
+      "model": "chatgpt-subscription/gpt-6.2-astra",
       "reasoning": "xhigh",
     },
   },
@@ -50,52 +52,45 @@
     },
     "deep-low": {
       "models": [
-        { "model": "chatgpt-subscription/gpt-6.1-sol", "reasoning": "medium" },
+        { "model": "chatgpt-subscription/gpt-6.2-sol", "reasoning": "medium" },
         {
-          "model": "chatgpt-subscription/gpt-6.1-sol-fast",
-          "reasoning": "medium",
-        },
-        { "model": "chatgpt-subscription/gpt-5.6-sol", "reasoning": "medium" },
-        {
-          "model": "chatgpt-subscription/gpt-5.6-sol-fast",
+          "model": "chatgpt-subscription/gpt-6.2-sol-fast",
           "reasoning": "medium",
         },
       ],
     },
     "deep-high": {
-      "model": "chatgpt-subscription/gpt-6-astra",
+      "model": "chatgpt-subscription/gpt-6.2-astra",
       "reasoning": "high",
     },
     "ultrabrain": {
       "models": [
-        { "model": "chatgpt-subscription/gpt-6-astra", "reasoning": "max" },
-        { "model": "chatgpt-subscription/gpt-5.6-sol", "reasoning": "max" },
+        { "model": "chatgpt-subscription/gpt-6.2-astra", "reasoning": "max" },
+        { "model": "chatgpt-subscription/gpt-6.2-sol", "reasoning": "max" },
       ],
     },
     "architect": {
-      "model": "chatgpt-subscription/gpt-6-astra",
+      "model": "chatgpt-subscription/gpt-6.2-astra",
       "reasoning": "high",
     },
     "unspecified-low": {
-      "models": [
-        { "model": "chatgpt-subscription/gpt-6.1-sol", "reasoning": "medium" },
-        { "model": "chatgpt-subscription/gpt-5.6-sol", "reasoning": "medium" },
-      ],
+      "model": "chatgpt-subscription/gpt-6.2-sol",
+      "reasoning": "medium",
     },
     "unspecified-high": {
-      "model": "chatgpt-subscription/gpt-6.1-sol",
+      "model": "chatgpt-subscription/gpt-6.2-sol",
       "reasoning": "high",
     },
     "visual-engineering": {
-      "model": "chatgpt-subscription/gpt-6.1-sol",
+      "model": "chatgpt-subscription/gpt-6.2-sol",
       "reasoning": "high",
     },
     "artistry": {
-      "model": "chatgpt-subscription/gpt-6.1-sol",
+      "model": "chatgpt-subscription/gpt-6.2-sol",
       "reasoning": "high",
     },
     "writing": {
-      "model": "chatgpt-subscription/gpt-6.1-sol",
+      "model": "chatgpt-subscription/gpt-6.2-sol",
       "reasoning": "medium",
     },
   },

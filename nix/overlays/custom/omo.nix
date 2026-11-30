@@ -2,11 +2,11 @@ final: _:
 
 final.stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "omo";
-  version = "5.1.75";
+  version = "5.1.90";
 
   src = final.fetchurl {
     url = "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v${finalAttrs.version}/omo-linux-x64-baseline";
-    hash = "sha256-HD9vJiTSFn2y5ppqGA/luWDjMbkS4GsoQ3Z7Loc87ig=";
+    hash = "sha256-YIAVruJMAN3OhE7e3Hsej4xWHDUfHA6IJMAUH/RrCak=";
   };
 
   dontUnpack = true;

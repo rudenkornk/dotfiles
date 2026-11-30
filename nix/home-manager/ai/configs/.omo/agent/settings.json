@@ -1,6 +1,6 @@
 {
   "defaultProvider": "chatgpt-subscription",
-  "defaultModel": "gpt-6.1-sol-fast",
+  "defaultModel": "gpt-6.2-sol-fast",
   "defaultThinkingLevel": "medium",
   "enableInstallTelemetry": false,
   "enableAnalytics": false,

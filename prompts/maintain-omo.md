@@ -1,6 +1,6 @@
 Update the OmO package and configuration in this repository.
 
-1. Inspect the current OmO overlay and configuration.
+1. Inspect the current OmO overlay, `omo.jsonc`, and `nix/home-manager/ai/configs/.omo/agent/settings.json`.
 1. Find the latest stable OmO release and review relevant release notes.
 1. Update the overlay version and verify the release asset checksum.
 1. Update the configuration schema URL to match the selected release.
@@ -15,9 +15,14 @@ Update the OmO package and configuration in this repository.
    and verified availability in OmO's engine.
    Distinguish available models from upstream-recommended models.
    Do not promote a newly released model solely because it is newer.
+1. Review the interactive TUI startup default separately from `model_profile` in `omo.jsonc`.
+   Check `defaultProvider`, `defaultModel`, and `defaultThinkingLevel` in the repository's `settings.json` against the pinned Senpi engine.
+   Promote to a verified direct successor without switching tiers or providers; keep the current model if no same-tier successor exists.
+   Edit the repository file, not the read-only `~/.omo/agent/settings.json` symlink managed by Home Manager.
 1. Preserve unrelated settings and user changes.
 1. Follow repository instructions for decision approval, validation, and commit boundaries.
    Verify configuration compatibility, build the updated package, and run its smoke checks.
+   Verify that the TUI startup default is present under its configured provider in `omo --list-models`.
 1. Summarize the version change, model changes, newly considered models, validation results, and commits.
    Explain any relevant difference between interactive TUI and desktop/headless model selection.
 

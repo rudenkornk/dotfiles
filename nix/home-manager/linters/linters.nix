@@ -19,8 +19,7 @@
     gitlint
     gofumpt
     golangci-lint
-    # TODO: use GHC 9.10 until https://github.com/NixOS/nixpkgs/issues/594855 is fixed.
-    (haskell.lib.compose.justStaticExecutables haskell.packages.ghc910.hadolint)
+    hadolint
     isort
     kdlfmt
     ktlint

@@ -2,7 +2,10 @@
 
 {
   home = {
-    packages = with pkgs; [ libreoffice ];
+    packages = with pkgs; [
+      libreoffice
+      vscode
+    ];
   };
 
 }

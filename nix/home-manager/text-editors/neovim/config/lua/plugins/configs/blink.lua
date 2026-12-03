@@ -139,7 +139,7 @@ if vim.env.BLINK_DEBUG_SCORES == "1" then
             if type(score) ~= "number" then
               return ""
             end
-            return ("%s %g (offset %+g)"):format(ctx.source_name, score, ctx.item.score_offset or 0)
+            return ("%g (%+g)"):format(score, ctx.item.score_offset or 0)
           end,
           highlight = "BlinkCmpSource",
         },

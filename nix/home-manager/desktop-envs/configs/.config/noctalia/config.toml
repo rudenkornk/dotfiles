@@ -79,6 +79,10 @@ padding = 6.0
 [battery]
 warning_threshold = 15
 
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
 [brightness]
 enable_ddcutil = true
 minimum_brightness = 0.01
@@ -168,10 +172,13 @@ validate = [
 address = "Moscow"
 
 [lockscreen]
+allow_empty_password = true
 blur_intensity = 0.4
 enabled = true
 fingerprint = true
 lock_before_suspend = true
+transition = []
+transition_duration = 100
 
 [notification]
 background_opacity = 1.0
@@ -259,6 +266,9 @@ wallpaper_placement = "floating"
 [shell.screen_corners]
 enabled = true
 size = 10
+
+[shell.screenshot]
+annotate = true
 
 [shell.session]
 grid_columns = 5

@@ -26,11 +26,11 @@ visible = true
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
 box_height = 196.0
 box_width = 810.0
-cx = 1440.0
-cy = 1620.0
+cx = 1420.0
+cy = 1600.0
 output = "eDP-1"
-placement_height = 1800.0
-placement_width = 2880.0
+placement_height = 1780.0
+placement_width = 2840.0
 rotation = 0.0
 type = "login_box"
 

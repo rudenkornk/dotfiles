@@ -122,4 +122,24 @@ M.opts = {
   },
 }
 
+if vim.env.BLINK_DEBUG_SCORES == "1" then
+  M.opts.completion.menu = {
+    draw = {
+      columns = { { "kind_icon" }, { "label", "label_description", gap = 1 }, { "debug_score" } },
+      components = {
+        debug_score = {
+          text = function(ctx)
+            local score = ctx.item.score
+            if type(score) ~= "number" then
+              return ""
+            end
+            return ("%s %g (offset %+g)"):format(ctx.source_name, score, ctx.item.score_offset or 0)
+          end,
+          highlight = "BlinkCmpSource",
+        },
+      },
+    },
+  }
+end
+
 return M

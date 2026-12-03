@@ -76,7 +76,13 @@ M.opts = {
         name = "tmux",
         score_offset = -20,
         max_items = 2,
-        opts = { label = " ", all_panes = true },
+        opts = { label = "", all_panes = true },
+        transform_items = function(_, items)
+          for _, item in ipairs(items) do
+            item.kind_icon = " "
+          end
+          return items
+        end,
       },
       minuet = {
         enabled = false,

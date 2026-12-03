@@ -36,6 +36,7 @@ builtins.any (prefix: lib.hasPrefix prefix (lib.getName pkg)) [
   "terraform"
   "unrar"
   "vagrant"
+  "vscode"
   "yandex-browser"
   "yandex-cloud"
 

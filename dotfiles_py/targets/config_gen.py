@@ -168,6 +168,8 @@ def _opencode_defaults(source: str) -> dict[str, OpenCodeBinding]:
 
 _OPENCODE_KEY_PARTS = re.compile(
     r"<[^>]+>|(?:ctrl|control|shift|alt|meta|option|super|hyper)\+|"
+    r"kp(?:[0-9]|decimal|divide|multiply|minus|plus|enter|equal|separator|"
+    r"left|right|up|down|pageup|pagedown|home|end|insert|delete)|"
     r"(?:escape|esc|return|enter|linefeed|backspace|delete|insert|home|end|"
     r"pageup|pagedown|pgup|pgdown|space|left|right|up|down|tab|none|f\d+)|.",
     re.IGNORECASE,

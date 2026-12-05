@@ -1,4 +1,6 @@
 _: {
+  home.shellAliases."с" = "c";
+
   programs = {
     zoxide = {
       enable = true;

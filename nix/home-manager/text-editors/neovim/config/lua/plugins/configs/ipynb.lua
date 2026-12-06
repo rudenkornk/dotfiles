@@ -155,6 +155,13 @@ return {
         end,
         desc = "Add cell above",
       },
+      {
+        "<leader>ks",
+        function()
+          require("notebook-navigator").split_cell()
+        end,
+        desc = "Split cell",
+      },
     },
     opts = {
       syntax_highlight = true,

@@ -178,8 +178,16 @@ vim.keymap.set("i", "<C-a>", "<Home>", { desc = "Jump to beginning of line" })
 vim.keymap.set("i", "<C-e>", "<End>", { desc = "Jump to end of line" })
 vim.keymap.set("i", "<C-n>", "<Down>", { desc = "Move cursor down" })
 vim.keymap.set("i", "<C-p>", "<Up>", { desc = "Move cursor up" })
-vim.keymap.set("i", "<C-f>", "<Right>", { desc = "Move cursor right" })
-vim.keymap.set("i", "<C-b>", "<Left>", { desc = "Move cursor left" })
+vim.keymap.set("i", "<C-f>", function()
+  if not require("noice.lsp").scroll(4) then
+    return "<Right>"
+  end
+end, { expr = true, desc = "Scroll documentation down or move cursor right" })
+vim.keymap.set("i", "<C-b>", function()
+  if not require("noice.lsp").scroll(-4) then
+    return "<Left>"
+  end
+end, { expr = true, desc = "Scroll documentation up or move cursor left" })
 
 -- Some quality of life mappings.
 vim.keymap.set(

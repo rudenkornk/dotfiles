@@ -16,6 +16,13 @@ M.opts = {
         "--experimental-modules-support",
       },
     },
+    ty = {
+      filetypes = { "python", "python.ipynb" },
+      -- ty does not publish diagnostics for the custom `python.ipynb` language ID.
+      get_language_id = function()
+        return "python"
+      end,
+    },
   },
 }
 

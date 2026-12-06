@@ -7,6 +7,14 @@
 -- https://github.com/LazyVim/LazyVim/blob/25abbf546d564dc484cf903804661ba12de45507/lua/lazyvim/config/options.lua#L6
 vim.g.autoformat = false
 
+-- Disable auto-commenting when opening new lines in normal mode.
+vim.opt.formatoptions:remove("o")
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function()
+    vim.opt_local.formatoptions:remove("o")
+  end,
+})
+
 -- All animations work poorly on my setup for some reason
 -- https://github.com/LazyVim/LazyVim/blob/25abbf546d564dc484cf903804661ba12de45507/lua/lazyvim/config/options.lua#L10
 vim.g.snacks_animate = false

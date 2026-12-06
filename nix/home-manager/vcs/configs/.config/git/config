@@ -79,9 +79,6 @@
   algorithm = "histogram"
   renames = true
 
-[commit]
-  verbose = true
-
 [pull]
   rebase = true
 

@@ -142,14 +142,14 @@ return {
         desc = "Prev cell",
       },
       {
-        "<leader>ki",
+        "<leader>ko",
         function()
           require("notebook-navigator").add_cell_below()
         end,
         desc = "Add cell below",
       },
       {
-        "<leader>ko",
+        "<leader>ki",
         function()
           require("notebook-navigator").add_cell_above()
         end,

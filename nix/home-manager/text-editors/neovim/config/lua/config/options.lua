@@ -7,6 +7,8 @@
 -- https://github.com/LazyVim/LazyVim/blob/25abbf546d564dc484cf903804661ba12de45507/lua/lazyvim/config/options.lua#L6
 vim.g.autoformat = false
 
+vim.g.lazyvim_python_lsp = "ty"
+
 -- Disable auto-commenting when opening new lines in normal mode.
 vim.opt.formatoptions:remove("o")
 vim.api.nvim_create_autocmd("FileType", {

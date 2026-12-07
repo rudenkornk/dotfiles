@@ -4,6 +4,7 @@ final.writeShellApplication {
   name = "xray-run";
   runtimeInputs = [
     final.coreutils
+    final.getent
     final.iproute2
     final.iptables
     final.jq

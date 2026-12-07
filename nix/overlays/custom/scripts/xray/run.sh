@@ -62,17 +62,25 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 cat >"$directory/profile.json"
-jq -e '.tag == "proxy" and .protocol == "vless" and .streamSettings.network == "xhttp"' \
-  "$directory/profile.json" >/dev/null
+server=$(jq -er 'select(.tag == "proxy" and .protocol == "vless" and .streamSettings.network == "xhttp") |
+  .settings.vnext[0].address // .settings.address' "$directory/profile.json")
+# Resolve before TUN startup so Wi-Fi DNS failover cannot consume the tunneled DoH request's deadline.
+if ! addresses=$(getent ahosts "$server" | jq -Rnec '[inputs | split(" ")[0]] | unique | select(length > 0)'); then
+  echo "Could not resolve VPN server $server before tunnel startup." >&2
+  exit 1
+fi
 interface=$(ip -j -4 route show default | jq -er 'sort_by(.metric // 0) | .[0].dev')
-resolver=$(resolvectl --json=short dns "$interface" | jq -ec '
-  [.[].servers[] | select(.family == 2 and (.addressString | startswith("127.") | not))][0]
-  | select(. != null)')
-jq --slurpfile profile "$directory/profile.json" --argjson resolver "$resolver" '
+resolvers=$(resolvectl --json=short status "$interface" | jq -ec '
+  reduce (.[] | .currentServer, .servers[]? |
+    select(.family == 2 and (.addressString | startswith("127.") | not)) |
+    {address: .addressString, port: (.port // 53)}) as $server
+    ([]; if index($server) == null then . + [$server] else . end) |
+  if length == 0 then error("No non-loopback IPv4 DNS server on the default interface") else . end')
+jq --slurpfile profile "$directory/profile.json" --arg server "$server" \
+  --argjson addresses "$addresses" --argjson resolvers "$resolvers" '
   .outbounds = $profile + .outbounds |
-  .dns.servers[0].address = $resolver.addressString |
-  .dns.servers[0].port = ($resolver.port // 53) |
-  .dns.servers[0].domains += ["full:" + $profile[0].settings.vnext[0].address]
+  .dns.hosts["full:" + $server] = $addresses |
+  .dns.servers[:1] = [.dns.servers[0] + $resolvers[]]
 ' @config@ >"$directory/config.json"
 rm -- "$directory/profile.json"
 xray run -test -c "$directory/config.json"

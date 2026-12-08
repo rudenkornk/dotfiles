@@ -6,7 +6,7 @@
 }:
 
 let
-  ignoreFile = toString ./fzf/ignore;
+  ignoreFile = "${./fzf/ignore}";
 
   h1 = "[1/4]  > ";
   h2 = "[2/4]  󰘓 > ";

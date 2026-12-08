@@ -37,7 +37,10 @@ as approval of an unresolved behavioral or design choice.
 
 ## Ask before implementing
 
-Investigate enough to identify the concrete decision and explain its consequences before asking.
+Actively investigate the task to uncover likely problems and behavioral and architectural choices before implementation.
+Consider boundaries, failure cases, dependencies, compatibility, testing, and integration where relevant.
+Work through the resulting questions interactively rather than presenting a plan built on unapproved assumptions.
+Continue asking focused questions until the known behavioral and design choices are settled.
 Use the interactive question tool when available.
 Present questions in small related batches, with concrete options, relevant tradeoffs, and a recommendation.
 Allow the user to propose a different approach.
@@ -55,17 +58,6 @@ Approval covers only the choices actually presented and accepted.
 A general instruction to proceed, including switching to Build mode, does not authorize new decisions.
 Do not ask again about decisions already settled unless new information materially changes their tradeoffs.
 
-## Anticipate decisions in Plan mode
-
-Actively investigate the task to uncover likely problems and behavioral and architectural choices before implementation.
-Consider boundaries, failure cases, dependencies, compatibility, testing, and integration where relevant.
-Work through the resulting questions interactively rather than presenting a plan built on unapproved assumptions.
-Continue asking focused questions until the known behavioral and design choices are settled.
-Do not limit questions merely to keep planning short, but avoid speculative questions unrelated to the task.
-
-The implementation plan must reflect the user's decisions and clearly identify anything still unresolved.
-New decisions discovered during implementation still require review.
-
 ## Explicit delegation
 
 The user may explicitly delegate decisions with instructions such as "take decisions yourself".
@@ -75,25 +67,26 @@ Return to the default review requirement for the next task.
 
 # Implementation Scope and Complexity
 
-Prefer the most straightforward implementation for the current task.
-Recommend small behavioral compromises when avoiding them requires substantially more complexity,
-subject to the decision-review requirements above.
-Optimize for readable code and fewer responsibilities to maintain.
+Prefer the most straightforward implementation for the current task if it fits architecture of the project.
+Smaller implementations are easier to review, maintain, and integrate with existing code.
 
-## Start with the simplest viable approach
+1. Recommend small behavioral compromises when avoiding them requires substantially more complexity.
+1. Some small hacks, workarounds or wiring are acceptable
+   when they are clearly isolated and do not hurt the overall architecture.
+
+Basically when choosing this path, you should clearly answer these questions:
+
+- Does it introduce hacks/wiring/workarounds hurting overall architecture?
+  Especially pay attention to the wiring part.
+  I do not like when implementing a feature requires several layers of this feature-specific wiring in the codebase.
+  Such case usually requires proper design phase with generalized solution.
+- Do behavioral compromises are too large to be acceptable for the task?
+
+## Typical examples of straightforward implementations
 
 - For existing code, first consider changing configuration, adding a parameter, or using an existing extension point.
 - For new code, start with a direct implementation for the current inputs and callers.
-
-## Weigh behavior against implementation cost
-
-A small compromise affects convenience or optional coverage while preserving the main workflow.
-Examples include retaining an existing upstream limitation or supporting explicitly named variants
-instead of every possible configuration.
-
-Recommend such compromises when the alternative requires substantial special-case code, adapters, or state management.
-Present the tradeoffs and obtain approval before adopting an unresolved behavioral compromise,
-unless the user has explicitly delegated the decision.
+- Implementation retaining an existing upstream limitation.
 
 ## Let simple utilities fail naturally
 

@@ -6,11 +6,10 @@ import shlex
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
-_RUSSIAN_KEYS = str.maketrans(
-    "qwertyuiopüåasdfghjklöäzxcvbnmøæQWERTYUIOPÜÅASDFGHJKLÖÄZXCVBNMØÆ",
-    "йцукенгшщзхъфывапролджэячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ",
-)
+_LANGMAP = json.loads(Path("@langmap@").read_text())
+_RUSSIAN_KEYS = str.maketrans(_LANGMAP["english"], _LANGMAP["russian"])
 _STATE_OPTION = "@russian-keymap-aliases"
 
 

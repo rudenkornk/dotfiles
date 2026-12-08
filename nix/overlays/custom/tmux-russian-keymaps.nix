@@ -1,5 +1,10 @@
 final: _prev:
 
+let
+  script = final.replaceVars ./scripts/tmux-russian-keymaps.py {
+    langmap = "${../../keyboard/langmap.json}";
+  };
+in
 final.writeShellApplication {
   name = "tmux-russian-keymaps";
   runtimeInputs = [
@@ -7,6 +12,6 @@ final.writeShellApplication {
     final.tmux
   ];
   text = ''
-    exec python3 ${./scripts/tmux-russian-keymaps.py} "$@"
+    exec python3 ${script} "$@"
   '';
 }

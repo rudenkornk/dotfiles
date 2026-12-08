@@ -12,7 +12,23 @@ else if test "$argv" = +
     set -g -p dirstack $old_pwd
     set -e __c_forward[1]
 else
-    z $argv; or return
+    if not string match -rq '[@cyrillicKeys@]' -- $argv
+        z $argv; or return
+    else
+        set -l errors (mktemp); or return
+        if __c_z $errors $argv
+            cat $errors >&2
+        else
+            set -l result $status
+            set -l translated (@cyrillicQuery@ $argv | string split0)
+            if not set -q translated[1]; or not __c_z /dev/null $translated
+                cat $errors >&2
+                rm -f -- $errors
+                return $result
+            end
+        end
+        rm -f -- $errors
+    end
     set -g -p dirstack $old_pwd
     set -g __c_forward
 end

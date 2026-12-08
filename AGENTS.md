@@ -47,6 +47,12 @@ Use this documented workaround rather than investigating alternatives.
 
 ## Nix Conventions
 
+- Keep system configuration under `nix/`, the source root for the system configuration apart from `flake.nix` and
+  `flake.lock`. Reserve `dotfiles_py/data/` for data belonging to the repository management CLI itself.
+- Resolve repository configuration paths through the existing CLI wiring, passing paths or the loaded configuration
+  to target functions rather than deriving paths from installed Python module locations or hardcoding absolute paths.
+- Prefer lightweight existing tools for latency-sensitive shell utilities. Reference scripts and dependencies directly
+  from the Nix configuration when they do not need to be installed as standalone commands.
 - **Add new Nix and configuration files to the git staging area so the flake can see them.**
 - The default package set is stable; `pkgs.unstable` provides packages from a separate input.
 - Home Manager configurations cover every configured `user@host` pair and are registered as flake checks.

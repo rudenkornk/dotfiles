@@ -15,7 +15,25 @@ c() {
     pushd -n "$old_pwd" >/dev/null || return
     unset '__c_forward[-1]'
   else
-    z "$@" || return
+    if [[ ! "$*" =~ [@cyrillicKeys@] ]]; then
+      z "$@" || return
+    else
+      local errors result
+      errors=$(mktemp) || return
+      if z "$@" 2>"$errors"; then
+        cat "$errors" >&2
+      else
+        result=$?
+        local -a translated
+        mapfile -d '' -t translated < <(@cyrillicQuery@ "$@")
+        if ((${#translated[@]} == 0)) || ! z "${translated[@]}" 2>/dev/null; then
+          cat "$errors" >&2
+          rm -f -- "$errors"
+          return "$result"
+        fi
+      fi
+      rm -f -- "$errors"
+    fi
     pushd -n "$old_pwd" >/dev/null || return
     __c_forward=()
   fi

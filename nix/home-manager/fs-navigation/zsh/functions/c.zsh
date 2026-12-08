@@ -14,7 +14,26 @@ c() {
     dirstack=("$old_pwd" "${dirstack[@]}")
     shift __c_forward
   else
-    z "$@" || return
+    if [[ ! "$*" =~ [@cyrillicKeys@] ]]; then
+      z "$@" || return
+    else
+      local errors result
+      errors=$(mktemp) || return
+      if z "$@" 2>"$errors"; then
+        cat "$errors" >&2
+      else
+        result=$?
+        local -a translated
+        translated=("${(@0)$(@cyrillicQuery@ "$@")}")
+        translated[-1]=()
+        if (( ${#translated[@]} == 0 )) || ! z "${translated[@]}" 2>/dev/null; then
+          cat "$errors" >&2
+          rm -f -- "$errors"
+          return "$result"
+        fi
+      fi
+      rm -f -- "$errors"
+    fi
     dirstack=("$old_pwd" "${dirstack[@]}")
     typeset -ga __c_forward=()
   fi

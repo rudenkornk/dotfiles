@@ -53,6 +53,12 @@ in
       enable = true;
     };
 
+    # Driverless network scanning (eSCL/WSD).
+    sane = {
+      enable = true;
+      extraBackends = [ pkgs.sane-airscan ];
+    };
+
     firmware = [ pkgs.sof-firmware ];
   };
 

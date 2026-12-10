@@ -27,6 +27,10 @@ M.config = function()
   local boolean_ops = { "and", "or" }
   local on_off = { "on", "off" }
   local yes_no = { "yes", "no" }
+  local left_right = { "left", "right" }
+  local up_down = { "up", "down" }
+  local rotation = { "counterclockwise", "clockwise" }
+  local pro_con = { "pro", "con" }
   local included_excluded = { "included", "excluded" }
   local visibility = { "private", "protected", "public" }
   local numbers = {
@@ -98,6 +102,10 @@ M.config = function()
   local boolean_ops_augend = create_constants(boolean_ops, true, true)
   local on_off_augend = create_constants(on_off, true, true)
   local yes_no_augend = create_constants(yes_no, true, true)
+  local left_right_augend = create_constants(left_right, false, true)
+  local up_down_augend = create_constants(up_down, false, true)
+  local rotation_augend = create_constants(rotation, false, true)
+  local pro_con_augend = create_constants(pro_con, true, true)
   local included_excluded_augend = create_constants(included_excluded, false, true)
   local visibility_augend = create_constants(visibility, false, true)
   local number_augend = create_constants(numbers, false, false)
@@ -121,6 +129,10 @@ M.config = function()
       unpack(boolean_ops_augend),
       unpack(on_off_augend),
       unpack(yes_no_augend),
+      unpack(left_right_augend),
+      unpack(up_down_augend),
+      unpack(rotation_augend),
+      unpack(pro_con_augend),
       unpack(included_excluded_augend),
       unpack(visibility_augend),
       unpack(number_augend),

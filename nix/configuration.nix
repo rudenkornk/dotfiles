@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   inputs,
   hm_inputs,
@@ -144,9 +143,9 @@ in
   services = {
     dbus.packages = [ ibus ];
 
-    displayManager.noctalia-greeter = {
+    displayManager.gdm = {
+      autoSuspend = false;
       enable = true;
-      settings.keyboard.layout = config.services.xserver.xkb.layout;
     };
 
     desktopManager.gnome = {

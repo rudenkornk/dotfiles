@@ -23,16 +23,6 @@ M.config = function()
     }
   end
 
-  local booleans = { "true", "false" }
-  local boolean_ops = { "and", "or" }
-  local on_off = { "on", "off" }
-  local yes_no = { "yes", "no" }
-  local left_right = { "left", "right" }
-  local up_down = { "up", "down" }
-  local rotation = { "counterclockwise", "clockwise" }
-  local pro_con = { "pro", "con" }
-  local included_excluded = { "included", "excluded" }
-  local visibility = { "private", "protected", "public" }
   local numbers = {
     "one",
     "two",
@@ -96,24 +86,6 @@ M.config = function()
     "november",
     "december",
   }
-  local errors = { "debug", "info", "warning", "error", "critical" }
-
-  local boolean_augend = create_constants(booleans, false, true)
-  local boolean_ops_augend = create_constants(boolean_ops, true, true)
-  local on_off_augend = create_constants(on_off, true, true)
-  local yes_no_augend = create_constants(yes_no, true, true)
-  local left_right_augend = create_constants(left_right, false, true)
-  local up_down_augend = create_constants(up_down, false, true)
-  local rotation_augend = create_constants(rotation, false, true)
-  local pro_con_augend = create_constants(pro_con, true, true)
-  local included_excluded_augend = create_constants(included_excluded, false, true)
-  local visibility_augend = create_constants(visibility, false, true)
-  local number_augend = create_constants(numbers, false, false)
-  local counter_augend = create_constants(counters, false, false)
-  local ordinal_augend = create_constants(ordinals, false, false)
-  local weekday_augend = create_constants(weekdays, false, true)
-  local month_augend = create_constants(months, false, true)
-  local error_augend = create_constants(errors, false, true)
 
   dial_config.augends:register_group({
     default = {
@@ -125,22 +97,22 @@ M.config = function()
       augend.date.alias["%Y/%m/%d"],
 
       augend.semver.alias.semver,
-      unpack(boolean_augend),
-      unpack(boolean_ops_augend),
-      unpack(on_off_augend),
-      unpack(yes_no_augend),
-      unpack(left_right_augend),
-      unpack(up_down_augend),
-      unpack(rotation_augend),
-      unpack(pro_con_augend),
-      unpack(included_excluded_augend),
-      unpack(visibility_augend),
-      unpack(number_augend),
-      unpack(counter_augend),
-      unpack(ordinal_augend),
-      unpack(weekday_augend),
-      unpack(month_augend),
-      unpack(error_augend),
+      unpack(create_constants({ "true", "false" }, false, true)),
+      unpack(create_constants({ "and", "or" }, true, true)),
+      unpack(create_constants({ "on", "off" }, true, true)),
+      unpack(create_constants({ "yes", "no" }, true, true)),
+      unpack(create_constants({ "left", "right" }, false, true)),
+      unpack(create_constants({ "up", "down" }, false, true)),
+      unpack(create_constants({ "counterclockwise", "clockwise" }, false, true)),
+      unpack(create_constants({ "pro", "con" }, true, true)),
+      unpack(create_constants({ "included", "excluded" }, false, true)),
+      unpack(create_constants({ "private", "protected", "public" }, false, true)),
+      unpack(create_constants(numbers, false, false)),
+      unpack(create_constants(counters, false, false)),
+      unpack(create_constants(ordinals, false, false)),
+      unpack(create_constants(weekdays, false, true)),
+      unpack(create_constants(months, false, true)),
+      unpack(create_constants({ "debug", "info", "warning", "error", "critical" }, false, true)),
 
       augend.integer.alias.hex,
       augend.integer.alias.octal,

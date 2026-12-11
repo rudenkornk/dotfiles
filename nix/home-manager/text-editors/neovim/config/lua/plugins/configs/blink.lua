@@ -74,7 +74,7 @@ M.opts = {
       },
       tmux = {
         name = "tmux",
-        score_offset = -40,
+        score_offset = -100,
         max_items = 2,
         opts = { label = "", all_panes = true },
         transform_items = function(_, items)

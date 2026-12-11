@@ -3,6 +3,7 @@ final: _prev:
 final.writeShellApplication {
   name = "xray-run";
   runtimeInputs = [
+    final.bind
     final.coreutils
     final.getent
     final.iproute2

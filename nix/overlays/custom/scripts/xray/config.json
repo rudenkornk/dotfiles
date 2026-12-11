@@ -4,14 +4,12 @@
     "hosts": { "full:localhost": ["127.0.0.1", "::1"] },
     "servers": [
       {
-        "address": "127.0.0.1",
+        "address": "77.88.8.8",
         "domains": [],
-        "skipFallback": true,
         "tag": "dns-direct"
       },
       { "address": "https://8.8.8.8/dns-query", "tag": "dns-remote" }
     ],
-    "disableFallbackIfMatch": true,
     "queryStrategy": "UseIP"
   },
   "inbounds": [

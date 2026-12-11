@@ -65,22 +65,21 @@ cat >"$directory/profile.json"
 server=$(jq -er 'select(.tag == "proxy" and .protocol == "vless" and .streamSettings.network == "xhttp") |
   .settings.vnext[0].address // .settings.address' "$directory/profile.json")
 # Resolve before TUN startup so Wi-Fi DNS failover cannot consume the tunneled DoH request's deadline.
-if ! addresses=$(getent ahosts "$server" | jq -Rnec '[inputs | split(" ")[0]] | unique | select(length > 0)'); then
+if ! addresses=$(getent ahosts "$server" | jq -Rnec '[inputs | split(" ")[0]] | unique | select(length > 0)') &&
+  ! addresses=$(
+    # Local DNS may be down entirely; the tunnel's DoH fallback cannot help before startup.
+    for resolver in 77.88.8.8 1.1.1.1; do
+      host -t A -W 5 "$server" "$resolver" 2>/dev/null | awk '/has address/ {print $4}'
+    done | jq -Rnec '[inputs] | unique | select(length > 0)'
+  ); then
   echo "Could not resolve VPN server $server before tunnel startup." >&2
   exit 1
 fi
 interface=$(ip -j -4 route show default | jq -er 'sort_by(.metric // 0) | .[0].dev')
-resolvers=$(resolvectl --json=short status "$interface" | jq -ec '
-  reduce (.[] | .currentServer, .servers[]? |
-    select(.family == 2 and (.addressString | startswith("127.") | not)) |
-    {address: .addressString, port: (.port // 53)}) as $server
-    ([]; if index($server) == null then . + [$server] else . end) |
-  if length == 0 then error("No non-loopback IPv4 DNS server on the default interface") else . end')
 jq --slurpfile profile "$directory/profile.json" --arg server "$server" \
-  --argjson addresses "$addresses" --argjson resolvers "$resolvers" '
+  --argjson addresses "$addresses" '
   .outbounds = $profile + .outbounds |
-  .dns.hosts["full:" + $server] = $addresses |
-  .dns.servers[:1] = [.dns.servers[0] + $resolvers[]]
+  .dns.hosts["full:" + $server] = $addresses
 ' @config@ >"$directory/config.json"
 rm -- "$directory/profile.json"
 xray run -test -c "$directory/config.json"

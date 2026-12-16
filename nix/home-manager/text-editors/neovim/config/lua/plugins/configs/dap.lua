@@ -56,6 +56,7 @@ M.keys = {
       require("dap").step_into()
     end,
     desc = "Step Into",
+    icon = "",
     mode = { "n", "t" },
   },
   {
@@ -64,6 +65,7 @@ M.keys = {
       require("dap").step_over()
     end,
     desc = "Step Over",
+    icon = "",
     mode = { "n", "t" },
   },
   {
@@ -72,6 +74,7 @@ M.keys = {
       require("dap").step_back()
     end,
     desc = "Step Back",
+    icon = "",
     mode = { "n", "t" },
   },
   {
@@ -80,6 +83,7 @@ M.keys = {
       require("dap").step_out()
     end,
     desc = "Step Out",
+    icon = "",
     mode = { "n", "t" },
   },
   {
@@ -88,6 +92,7 @@ M.keys = {
       require("dap").continue()
     end,
     desc = "Continue",
+    icon = { icon = "", color = "green" },
     mode = { "n", "t" },
   },
   {
@@ -96,6 +101,7 @@ M.keys = {
       require("dap").reverse_continue()
     end,
     desc = "Reverse Continue",
+    icon = { icon = "", color = "green" },
     mode = { "n", "t" },
   },
   {
@@ -104,6 +110,7 @@ M.keys = {
       require("dap").run_to_cursor()
     end,
     desc = "Run to Cursor",
+    icon = "",
     mode = { "n" },
   },
   {
@@ -112,6 +119,7 @@ M.keys = {
       require("dap").pause()
     end,
     desc = "Pause",
+    icon = { icon = "", color = "yellow" },
     mode = { "n", "t" },
   },
   {
@@ -120,6 +128,7 @@ M.keys = {
       require("dap").restart()
     end,
     desc = "Restart",
+    icon = { icon = "", color = "green" },
     mode = { "n", "t" },
   },
   {
@@ -128,6 +137,7 @@ M.keys = {
       require("dap").toggle_breakpoint()
     end,
     desc = "Toggle Breakpoint",
+    icon = { icon = "", color = "red" },
     mode = { "n" },
   },
   {
@@ -136,6 +146,7 @@ M.keys = {
       require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
     end,
     desc = "Breakpoint with condition",
+    icon = { icon = "", color = "red" },
     mode = { "n" },
   },
   {
@@ -144,6 +155,7 @@ M.keys = {
       require("dap").down()
     end,
     desc = "Down",
+    icon = "",
     mode = { "n", "t" },
   },
   {
@@ -152,8 +164,20 @@ M.keys = {
       require("dap").up()
     end,
     desc = "Up",
+    icon = "",
     mode = { "n", "t" },
   },
 }
+
+local which_key = {
+  icons = {
+    rules = {
+      -- The DAP console overrides Neovim's global Insert-mode `<C-w>`.
+      { pattern = "^delete previous word$", icon = "" },
+    },
+  },
+}
+
+M.specs = { { "folke/which-key.nvim", opts = which_key } }
 
 return M

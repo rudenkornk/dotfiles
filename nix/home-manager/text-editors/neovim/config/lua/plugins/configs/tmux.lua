@@ -9,6 +9,9 @@ M.opts = {
   },
 }
 
+local move_icons = { left = "", right = "", bottom = "", top = "" }
+local resize_icons = { left = "󰞗", right = "󰞘", bottom = "󰞖", top = "󰞙" }
+
 local function tmux_move(direction, key)
   return {
     key,
@@ -16,6 +19,7 @@ local function tmux_move(direction, key)
       require("tmux").move_to(direction)
     end,
     desc = "Move cursor to the " .. direction .. " window",
+    icon = move_icons[direction],
     mode = { "c", "n", "t", "v", "i" },
   }
 end
@@ -27,6 +31,7 @@ local function tmux_resize(direction, key, size)
       require("tmux").resize_to(direction, size)
     end,
     desc = "Resize window to the " .. direction .. " by " .. size,
+    icon = resize_icons[direction],
     mode = { "c", "n", "t", "v", "i" },
   }
 end

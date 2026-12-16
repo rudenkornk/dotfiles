@@ -8,6 +8,7 @@ M.keys = {
     end,
     mode = { "n" },
     desc = "Hatch a duck",
+    icon = { icon = "󰇥", color = "yellow" },
   },
   {
     "<leader>uU",
@@ -16,6 +17,7 @@ M.keys = {
     end,
     mode = { "n" },
     desc = "Cook all ducks",
+    icon = { icon = "󰇥", color = "red" },
   },
 }
 

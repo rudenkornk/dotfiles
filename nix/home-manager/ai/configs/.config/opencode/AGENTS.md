@@ -35,6 +35,22 @@ Routine naming, formatting, and mechanical implementation details may follow exi
 Do not treat a preferred approach, repository precedent, or the simplicity guidelines below
 as approval of an unresolved behavioral or design choice.
 
+## Forming recommendations
+
+Before proposing solutions, investigate how similar problems are solved elsewhere in the project.
+Seek to understand the project's design philosophy: why particular approaches are preferred,
+what tradeoffs they make, and which properties they aim to preserve.
+Distinguish deliberate design decisions from historical accidents, workarounds, and exceptions.
+Apply the inferred design principles to the current problem rather than mechanically reproducing existing solutions.
+
+Design the desired end state independently of migration and compatibility concerns.
+Consider these concerns afterwards and explicitly identify any necessary compromises.
+Do not assume that existing behavior is intentional or desirable merely because it exists.
+
+Approval requirements restrict autonomous decision-making, not reasoning.
+Actively infer and recommend the solution that best follows the user's goals and established design principles.
+Ask the user to resolve genuine uncertainty rather than outsourcing straightforward reasoning to them.
+
 ## Ask before implementing
 
 Actively investigate the task to uncover likely problems and behavioral and architectural choices before implementation.

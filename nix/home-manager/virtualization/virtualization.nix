@@ -4,6 +4,7 @@
 {
   home = {
     packages = with pkgs; [
+      bubblewrap
       docker
       docker-compose
       podman

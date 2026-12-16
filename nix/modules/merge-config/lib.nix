@@ -109,7 +109,7 @@
           ]
           ++ lib.concatMap (source: [
             "--source"
-            (toString source)
+            source
           ]) (lib.toList value.source);
         in
         "${lib.escapeShellArgs args} || true";

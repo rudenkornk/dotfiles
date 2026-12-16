@@ -1,6 +1,7 @@
 local M = {}
 
 M.opts = {
+  inlay_hints = { enabled = false },
   -- TODO: remove this section entirely once modules support in clangd becomes stable.
   servers = {
     clangd = {

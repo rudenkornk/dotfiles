@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 # CLI AI tools.
 
@@ -32,13 +32,7 @@ in
             fi
           '';
       })
-      (locallib.with_secrets {
-        pkg = unstable.codex;
-        extraScript = # bash
-          ''
-            set -- --profile nixos --dangerously-bypass-hook-trust "$@"
-          '';
-      })
+      (locallib.with_secrets { pkg = unstable.codex; })
       (locallib.with_secrets {
         pkg = nur.repos.charmbracelet.crush;
         binary = "crush";
@@ -53,6 +47,11 @@ in
   };
 
   local = {
+    merge-config.file."${config.home.homeDirectory}/.codex/config.toml" = {
+      mode = "dict";
+      source = ./codex.config.toml;
+    };
+
     home.file = {
       ".".source = ./configs;
       ".agents/skills/human-in-the-way" = {

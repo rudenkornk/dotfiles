@@ -59,6 +59,30 @@ Use this documented workaround rather than investigating alternatives.
 - `local.home.file` in `nix/modules/home/` links directory trees into `$HOME` one file at a time,
   allowing several modules to populate a shared target directory.
 
+## Application Configuration
+
+### Configuration Scope
+
+- Prefer per-user configuration through Home Manager, even when all users share the same settings.
+- Reserve system-wide configuration for machine-level concerns and applications that require it.
+
+### File Management
+
+- Prefer immutable configuration managed through `local.home.file` or native Home Manager options.
+- Prefer application-native includes or configuration layers over merging files ourselves.
+- Use `local.merge-config` when the application needs to modify its configuration file
+  or when multiple sources, such as a shared file and an encrypted fragment, must be combined at runtime.
+- Prefer read-only targets when the application does not require write access.
+
+### Corporate Configuration
+
+- Design shared configuration as if corporate configuration did not exist.
+- Supply corporate additions and overrides through `nix/home-manager/corp/corp.nix`.
+- Keep references to corporate files in the corporate module,
+  even when the application would silently ignore a missing file.
+- The corporate module is responsible for overriding shared configuration when necessary,
+  including changing how individual files are managed.
+
 ## Overlay Rules
 
 - `nix/overlays/unstable.nix` introduces `pkgs.unstable` from the `nixpkgs-unstable` input

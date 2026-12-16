@@ -220,6 +220,8 @@
         );
         "${home}/.atuin/data/key".source = lib.mkForce (pkgs.locallib.secrets + /corp/atuin_key.sops);
 
+        "${home}/.mcp/token".source = pkgs.locallib.secrets + /corp/mcp_token.sops;
+
         "${home}/.claude/mcp-corp.json".source = pkgs.locallib.secrets + /corp/claude.mcp.json.sops;
 
         "${home}/.omo/agent/mcp.json".source = pkgs.locallib.secrets + /corp/omo.mcp.json.sops;

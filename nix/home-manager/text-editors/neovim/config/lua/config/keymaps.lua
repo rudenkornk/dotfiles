@@ -200,5 +200,25 @@ vim.keymap.set({ "n", "x" }, "<C-e>", "3<C-e>", { silent = true, desc = "Scroll 
 vim.keymap.set({ "n", "x" }, "<C-y>", "3<C-y>", { silent = true, desc = "Scroll down" })
 vim.keymap.set({ "x" }, "<leader>vs", ":sort i<CR>", { desc = "Sort selected lines" })
 
+LazyVim.on_load("which-key.nvim", function()
+  require("which-key").add({
+    real = true,
+    { "<C-q>", mode = "ni", icon = "" },
+    {
+      mode = "i",
+      { "<C-a>", icon = "" },
+      { "<C-e>", icon = "" },
+      { "<C-n>", icon = "" },
+      { "<C-p>", icon = "" },
+      { "<C-f>", icon = "" },
+      { "<C-b>", icon = "" },
+    },
+    { "<C-z>", mode = "nx", icon = "" },
+    { "<C-e>", mode = "nx", icon = "" },
+    { "<C-y>", mode = "nx", icon = "" },
+    { "<leader>vs", mode = "x", icon = "" },
+  })
+end)
+
 -- Mitigate the long clipboard loading issue.
 vim.g.clipboard = require("config.clipboard")

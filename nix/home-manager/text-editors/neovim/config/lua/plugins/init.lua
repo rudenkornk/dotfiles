@@ -2,7 +2,7 @@
 -- This allows easier tracking whenever LazyVim decides to deprecate some extras
 -- or we change extras set here.
 
-return {
+local plugins = {
   -- Tweaks for core plugins of LazyVim.
   -- These plugins usually are not tied to some specific feature set,
   -- but rather a generic functionality used by different languages and UI.
@@ -20,7 +20,12 @@ return {
   {
     "folke/trouble.nvim", -- Core UI plugin for diagnostics.
     keys = {
-      { "<leader>h", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
+      {
+        "<leader>h",
+        "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+        desc = "Buffer Diagnostics (Trouble)",
+        icon = { icon = "", color = "yellow" },
+      },
     },
   },
   {
@@ -51,6 +56,7 @@ return {
     "mfussenegger/nvim-dap", -- Core DAP plugin.
     opts = require("plugins.configs.dap").opts,
     keys = require("plugins.configs.dap").keys,
+    specs = require("plugins.configs.dap").specs,
   },
   {
     "stevearc/conform.nvim", -- Core lang plugin for formatting.
@@ -104,6 +110,7 @@ return {
   {
     "nvim-mini/mini.surround", -- coding.mini-surround, editor.leap
     opts = require("plugins.configs.mini_surround").opts,
+    specs = require("plugins.configs.mini_surround").specs,
   },
   {
     "folke/sidekick.nvim", -- ai.sidekick
@@ -165,6 +172,7 @@ return {
     "milanglacier/minuet-ai.nvim",
     -- `opts` must be defined for this plugin (at least to `{}`).
     opts = require("plugins.configs.minuet").opts,
+    specs = require("plugins.configs.minuet").specs,
   },
   {
     "tamton-aquib/duck.nvim",
@@ -172,3 +180,7 @@ return {
   },
   { import = "plugins.configs.ipynb" },
 }
+
+require("config.key_icons").apply(plugins)
+
+return plugins

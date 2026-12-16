@@ -1,4 +1,4 @@
-return {
+local plugins = {
   -- Alternatives:
 
   -- https://github.com/michaelb/sniprun (> 1700 stars)
@@ -12,16 +12,17 @@ return {
     keys = {
 
       -- `<leader>r*`: REPL / kernel session management.
-      { "<leader>rr", "<cmd>IronRepl<cr>", desc = "Toggle REPL" },
-      { "<leader>rn", "<cmd>IronFocus<cr>", desc = "Focus REPL" },
-      { "<leader>rh", "<cmd>IronHide<cr>", desc = "Hide REPL" },
-      { "<leader>rt", "<cmd>IronRestart<cr>", desc = "Restart REPL" },
+      { "<leader>rr", "<cmd>IronRepl<cr>", desc = "Toggle REPL", icon = { icon = "", color = "yellow" } },
+      { "<leader>rn", "<cmd>IronFocus<cr>", desc = "Focus REPL", icon = { icon = "", color = "blue" } },
+      { "<leader>rh", "<cmd>IronHide<cr>", desc = "Hide REPL", icon = { icon = "", color = "grey" } },
+      { "<leader>rt", "<cmd>IronRestart<cr>", desc = "Restart REPL", icon = { icon = "", color = "green" } },
       {
         "<leader>ru",
         function()
           require("iron.core").send(nil, "\3")
         end,
         desc = "Interrupt REPL",
+        icon = { icon = "", color = "orange" },
       },
       {
         "<leader>re",
@@ -29,6 +30,7 @@ return {
           require("iron.core").close_repl()
         end,
         desc = "Exit REPL",
+        icon = { icon = "󰈆", color = "red" },
       },
       {
         "<leader>rw",
@@ -36,6 +38,7 @@ return {
           require("iron.core").send(nil, "\12")
         end,
         desc = "Clear REPL",
+        icon = { icon = "󰃢", color = "cyan" },
       },
 
       -- `<leader>k*`: send code / execute (k = kernel execution).
@@ -45,6 +48,7 @@ return {
           require("iron.core").send_code_block(false)
         end,
         desc = "Send cell",
+        icon = { icon = "", color = "green" },
       },
       {
         "<leader>kk",
@@ -52,6 +56,7 @@ return {
           require("iron.core").send_code_block(true)
         end,
         desc = "Send cell and move",
+        icon = { icon = "", color = "green" },
       },
       {
         "<leader>kk",
@@ -59,6 +64,7 @@ return {
           require("iron.core").visual_send()
         end,
         desc = "Send selection",
+        icon = { icon = "󰒉", color = "green" },
         mode = "x",
       },
       {
@@ -67,6 +73,7 @@ return {
           require("iron.core").send_line()
         end,
         desc = "Send line",
+        icon = { icon = "", color = "green" },
       },
       {
         "<leader>km",
@@ -74,6 +81,7 @@ return {
           require("iron.core").send_paragraph()
         end,
         desc = "Send paragraph",
+        icon = { icon = "", color = "green" },
       },
       {
         "<leader>kf",
@@ -81,6 +89,7 @@ return {
           require("iron.core").send_file()
         end,
         desc = "Send file",
+        icon = { icon = "", color = "green" },
       },
       {
         "<leader>kz",
@@ -88,6 +97,18 @@ return {
           require("iron.core").send_until_cursor()
         end,
         desc = "Send until cursor",
+        icon = { icon = "", color = "green" },
+      },
+    },
+    specs = {
+      {
+        "folke/which-key.nvim",
+        opts = {
+          spec = {
+            { "<leader>r", group = "Refactor / REPL", preset = true },
+            { "<leader>k", group = "Notebook / Kernel", mode = "nx", icon = { icon = "", color = "orange" } },
+          },
+        },
       },
     },
 
@@ -133,6 +154,7 @@ return {
           require("notebook-navigator").move_cell("d")
         end,
         desc = "Next cell",
+        icon = { icon = "", color = "orange" },
       },
       {
         "[k",
@@ -140,6 +162,7 @@ return {
           require("notebook-navigator").move_cell("u")
         end,
         desc = "Prev cell",
+        icon = { icon = "", color = "orange" },
       },
       {
         "<leader>ko",
@@ -147,6 +170,7 @@ return {
           require("notebook-navigator").add_cell_below()
         end,
         desc = "Add cell below",
+        icon = { icon = "󰓳", color = "blue" },
       },
       {
         "<leader>ki",
@@ -154,6 +178,7 @@ return {
           require("notebook-navigator").add_cell_above()
         end,
         desc = "Add cell above",
+        icon = { icon = "󰓴", color = "blue" },
       },
       {
         "<leader>ks",
@@ -161,6 +186,7 @@ return {
           require("notebook-navigator").split_cell()
         end,
         desc = "Split cell",
+        icon = { icon = "", color = "blue" },
       },
     },
     opts = {
@@ -292,3 +318,7 @@ return {
   --   end,
   -- },
 }
+
+require("config.key_icons").apply(plugins)
+
+return plugins

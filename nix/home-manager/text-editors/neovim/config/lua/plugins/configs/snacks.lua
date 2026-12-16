@@ -100,6 +100,8 @@ M.opts = {
   },
 }
 
+local terminal_icons = { float = "", right = "", bottom = "" }
+
 local function add_terminal_key(keys_table, key, position, width)
   table.insert(keys_table, {
     key,
@@ -117,6 +119,7 @@ local function add_terminal_key(keys_table, key, position, width)
     -- Do not add "v" mode: it might conflict with other keymaps.
     mode = { "i", "n", "t" },
     desc = "Toggle terminal (" .. position .. ")",
+    icon = terminal_icons[position],
   })
 end
 
@@ -129,6 +132,7 @@ M.keys = {
       Snacks.picker.colorschemes()
     end,
     desc = "Colorschemes (dark)",
+    icon = { icon = "", color = "purple" },
   },
   {
     "<leader>uB",
@@ -136,6 +140,7 @@ M.keys = {
       Snacks.picker.colorschemes({ light = true, title = "Colorschemes (light)" })
     end,
     desc = "Colorschemes (light)",
+    icon = { icon = "", color = "yellow" },
   },
   {
     "<S-q>",
@@ -143,6 +148,7 @@ M.keys = {
       Snacks.bufdelete()
     end,
     desc = "Delete current buffer",
+    icon = { icon = "", color = "red" },
   },
   {
     "<C-g>",
@@ -151,6 +157,7 @@ M.keys = {
     end,
     mode = { "i", "n" },
     desc = "Lazygit",
+    icon = { icon = "", color = "orange" },
   },
   {
     "<leader>e",
@@ -159,6 +166,7 @@ M.keys = {
     end,
     mode = { "n" },
     desc = "Explorer Snacks (buffer root)",
+    icon = { icon = "", color = "blue" },
   },
   {
     "<leader>E",
@@ -167,6 +175,7 @@ M.keys = {
     end,
     mode = { "n" },
     desc = "Explorer Snacks (cwd)",
+    icon = { icon = "", color = "blue" },
   },
 }
 

@@ -16,4 +16,20 @@ M.opts = {
   },
 }
 
+local which_key = {
+  spec = {
+    {
+      real = true,
+      { "gm", mode = "nx", icon = { icon = "", color = "green" } },
+      { icon = { icon = "", color = "red" }, { "dm" }, { "dml" }, { "dmn" } },
+      { icon = "", { "cm" }, { "cml" }, { "cmn" } },
+      { icon = "", { "ga" }, { "gal" }, { "gan" } },
+      { mode = "nxo", icon = "", { "gj" }, { "gjl" }, { "gjn" } },
+      { mode = "nxo", icon = "", { "gk" }, { "gkl" }, { "gkn" } },
+    },
+  },
+}
+
+M.specs = { { "folke/which-key.nvim", opts = which_key } }
+
 return M

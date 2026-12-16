@@ -30,4 +30,13 @@ M.opts = {
   },
 }
 
+local which_key = {
+  spec = {
+    { "<A-f>", mode = "i", real = true, icon = "" },
+    { "<A-b>", mode = "i", real = true, icon = "" },
+  },
+}
+
+M.specs = { { "folke/which-key.nvim", opts = which_key } }
+
 return M

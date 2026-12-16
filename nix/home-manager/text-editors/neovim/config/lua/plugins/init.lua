@@ -103,21 +103,7 @@ return {
   },
   {
     "nvim-mini/mini.surround", -- coding.mini-surround, editor.leap
-    opts = {
-      mappings = {
-        -- Some candidates:
-        --       yc yd          ym yo yp yq    yu yx
-        -- ga gb       gj gk gl gm
-        --       dc             dm    dp dq dr du dx dy
-        --          cd          cm co cp cq cr cu cx cy
-        add = "gm",
-        delete = "dm",
-        find = "gj",
-        find_left = "gk",
-        highlight = "ga",
-        replace = "cm",
-      },
-    },
+    opts = require("plugins.configs.mini_surround").opts,
   },
   {
     "folke/sidekick.nvim", -- ai.sidekick

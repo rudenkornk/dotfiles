@@ -9,15 +9,20 @@ let
     final.jq
     final.libnotify
     final.niri
-    final.procps
     final.tmux
     final.uutils-coreutils-noprefix
   ];
-  tmux-agent-label = final.writeShellApplication {
-    name = "tmux-agent-label";
-    inherit runtimeInputs;
-    text = builtins.readFile ./scripts/tmux-agent-status/tmux-agent-label.sh;
-  };
+  tmux-agent-label =
+    final.runCommandCC "tmux-agent-label"
+      {
+        nativeBuildInputs = [ final.rustc ];
+        TMUX_BIN = final.lib.getExe final.tmux;
+      }
+      ''
+        mkdir -p "$out/bin"
+        rustc --edition 2024 -O --crate-name tmux_agent_label \
+          ${./scripts/tmux-agent-status/tmux-agent-label.rs} -o "$out/bin/tmux-agent-label"
+      '';
   tmux-agent-status = final.writeShellApplication {
     name = "tmux-agent-status";
     inherit runtimeInputs;

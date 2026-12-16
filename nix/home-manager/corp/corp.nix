@@ -176,8 +176,10 @@
         readOnlyTarget = true;
       };
 
-      "${config.home.homeDirectory}/.codex/config.toml".source =
-        pkgs.locallib.secrets + /corp/codex.config.toml.sops;
+      "${config.home.homeDirectory}/.codex/config.toml".source = lib.mkForce [
+        ../ai/codex.config.toml
+        (pkgs.locallib.secrets + /corp/codex.config.toml.sops)
+      ];
 
       "${config.home.homeDirectory}/.skotty/config.yaml" = {
         # After reinstall, run `skotty renew --fetch-only && skotty renew` to restore runtime state.

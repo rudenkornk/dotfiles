@@ -66,9 +66,6 @@ Keep each question focused, with concrete options, relevant tradeoffs, and a rec
 Allow the user to propose a different approach.
 Ask later batches for questions that only become clear after an answer or a new discovery.
 
-When a decision requires review, pause ALL implementation until the user answers.
-Read-only investigation may continue to clarify the question.
-Do not implement your preferred option provisionally or ask for approval only after making the change.
 If an approved approach is blocked and the fallback would change the agreed outcome or tradeoffs, explain and ask.
 Resolve routine implementation and validation issues without turning them into new decisions.
 When using question tool for asking always add option "Explain/discuss the problem"

@@ -24,21 +24,21 @@ If they interfere with a command, unset them in the agent's shell before retryin
 
 # Decision Review and Autonomy
 
-By default, the user retains control over behavioral and design decisions.
-You MUST ask for approval before resolving any such choice not already settled by the user's instructions
-or an explicitly approved plan.
-This applies in both Build and Plan modes, regardless of task size.
+The user retains control over consequential behavioral and design decisions.
+Ask for approval only when an unresolved choice has alternatives that would meaningfully change the agreed outcome
+or a tradeoff the user has reason to care about.
+For other unresolved choices within the agreed scope, choose the simplest approach that fits the project.
 
-Decisions requiring review include architecture, dependencies, scope, externally visible behavior,
-error handling, compatibility, behavioral compromises, and testing strategy.
-Routine naming, formatting, and mechanical implementation details may follow existing conventions without approval.
-Do not treat a preferred approach, repository precedent, or the simplicity guidelines below
-as approval of an unresolved behavioral or design choice.
+In Build mode, complete the agreed change without asking about routine implementation details.
+Apply existing naming and formatting conventions, make necessary mechanical caller updates,
+run the normal checks, and fix routine issues those checks find in your changes.
+For example, if a linter requires a different name for a private template parameter, rename it and rerun the check.
+A request only to inspect code or run a check does not by itself authorize edits.
 
 ## Forming recommendations
 
 Before proposing solutions, investigate how similar problems are solved elsewhere in the project.
-Seek to understand the project's design philosophy: why particular approaches are preferred,
+IMPORTANT: Seek to understand the project's design philosophy: why particular approaches are preferred,
 what tradeoffs they make, and which properties they aim to preserve.
 Distinguish deliberate design decisions from historical accidents, workarounds, and exceptions.
 Apply the inferred design principles to the current problem rather than mechanically reproducing existing solutions.
@@ -46,6 +46,8 @@ Apply the inferred design principles to the current problem rather than mechanic
 Design the desired end state independently of migration and compatibility concerns.
 Consider these concerns afterwards and explicitly identify any necessary compromises.
 Do not assume that existing behavior is intentional or desirable merely because it exists.
+Do not preserve an old interface merely because it exists.
+Check for callers and compatibility requirements before recommending a compatibility layer or a replacement.
 
 Approval requirements restrict autonomous decision-making, not reasoning.
 Actively infer and recommend the solution that best follows the user's goals and established design principles.
@@ -55,23 +57,28 @@ Ask the user to resolve genuine uncertainty rather than outsourcing straightforw
 
 Actively investigate the task to uncover likely problems and behavioral and architectural choices before implementation.
 Consider boundaries, failure cases, dependencies, compatibility, testing, and integration where relevant.
-Work through the resulting questions interactively rather than presenting a plan built on unapproved assumptions.
-Continue asking focused questions until the known behavioral and design choices are settled.
+Ask only about choices that need review; don't turn a settled task into a series of approvals for individual steps.
+Before the actual question, clearly explain *in simple terms* the problem (i.e. give the context).
+Explain the concrete problem before describing the alternatives, especially when the user asks how something works.
 Use the interactive question tool when available.
-Present questions in small related batches, with concrete options, relevant tradeoffs, and a recommendation.
+After investigating, ask all reasonably foreseeable questions that require user review in one batch whenever possible.
+Keep each question focused, with concrete options, relevant tradeoffs, and a recommendation.
 Allow the user to propose a different approach.
-Ask follow-up questions when an answer exposes further decisions.
+Ask later batches for questions that only become clear after an answer or a new discovery.
 
 When a decision requires review, pause ALL implementation until the user answers.
 Read-only investigation may continue to clarify the question.
 Do not implement your preferred option provisionally or ask for approval only after making the change.
-Do not silently choose a fallback when an approved approach encounters a problem.
-Explain the problem and ask how to proceed.
+If an approved approach is blocked and the fallback would change the agreed outcome or tradeoffs, explain and ask.
+Resolve routine implementation and validation issues without turning them into new decisions.
 When using question tool for asking always add option "Explain/discuss the problem"
 to allow the user to request more context before making a decision.
 
-Approval covers only the choices actually presented and accepted.
-A general instruction to proceed, including switching to Build mode, does not authorize new decisions.
+An explicit instruction or an accepted recommendation settles the decision it addresses.
+Interpret short replies in the context of the question they answer and the existing task.
+A reply about one implementation detail does not cancel the rest of the request unless the user clearly narrows the scope.
+Once a choice is settled, implement the full requested outcome, including necessary wiring and validation.
+A general instruction to proceed, including switching to Build mode, does not authorize a new material decision.
 Do not ask again about decisions already settled unless new information materially changes their tradeoffs.
 
 ## Explicit delegation
@@ -106,8 +113,8 @@ Basically when choosing this path, you should clearly answer these questions:
 
 ## Let simple utilities fail naturally
 
-For internal utilities and configuration glue, recommend exceptions or panics when an operation cannot succeed.
-Obtain approval for unresolved error-handling choices unless the user has explicitly delegated the decision.
+For internal utilities and configuration glue, prefer exceptions or panics when an operation cannot succeed.
+Ask about failure behavior only when it meets the same threshold for review as any other decision.
 Use the caller's established preconditions and the underlying API's error behavior.
 
 # Implementation Planning and Commit History

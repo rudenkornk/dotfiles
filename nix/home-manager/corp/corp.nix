@@ -169,6 +169,8 @@
   };
 
   local = lib.optionalAttrs (user.userkind == "corp") {
+    reverse-proxy.routes.chatgpt.port = lib.mkForce 32280;
+
     mcp-bridge = {
       port = 32278;
       package = pkgs.locallib.with_proxy {

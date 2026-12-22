@@ -41,6 +41,10 @@ in
         binary = "crush";
       })
       (locallib.with_secrets { pkg = unstable.opencode; })
+      # `fabro exec` reads web search keys only from the environment.
+      # Remove this wrapper once it supports the local vault: https://github.com/fabro-sh/fabro/issues/1170
+      (locallib.with_secrets { pkg = custom.fabro; })
+      (locallib.with_secrets { pkg = custom.fabro-setup; })
       (locallib.with_secrets { pkg = custom.omo; })
       (locallib.with_secrets { pkg = qwen-code; })
 
@@ -50,10 +54,23 @@ in
   };
 
   local = {
+    reverse-proxy.routes.chatgpt = {
+      port = 32279;
+      upstream = "https://chatgpt.com";
+    };
+
     merge-config.file = {
       "${config.home.homeDirectory}/.codex/config.toml" = {
         mode = "dict";
         source = ./codex.config.toml;
+      };
+      "${config.home.homeDirectory}/.fabro/settings.toml" = {
+        mode = "dict";
+        source = pkgs.replaceVars ./fabro.settings.toml {
+          mcpPort = toString config.local.mcp-bridge.port;
+          chatgptPort = toString config.local.reverse-proxy.routes.chatgpt.port;
+        };
+        service-name = "merge-fabro-settings";
       };
     };
 

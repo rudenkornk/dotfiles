@@ -1,4 +1,9 @@
-{ pkgs, user, ... }:
+{
+  config,
+  pkgs,
+  user,
+  ...
+}:
 
 {
   home = {
@@ -16,6 +21,10 @@
   local = {
     home.file = {
       ".".source = ./configs;
+    };
+
+    secrets.file = {
+      "${config.xdg.configHome}/gh/hosts.yml".source = pkgs.locallib.secrets + /gh-hosts.yml.sops;
     };
   };
 

@@ -33,6 +33,7 @@
     configFile = {
       # `local.merge-config` owns the corp target instead of the default Home Manager symlink.
       "opencode/opencode.jsonc".enable = false;
+      "mcp-bridge/servers.toml".enable = false;
     };
   };
 
@@ -91,6 +92,14 @@
   };
 
   systemd.user.services = lib.optionalAttrs (user.userkind == "corp") {
+    mcp-bridge = {
+      Unit.PartOf = [ "merge-mcp-bridge.service" ];
+      Service.Environment = [
+        "YA_USER=${config.home.sessionVariables.YA_USER}"
+        "SSL_CERT_FILE=${config.home.sessionVariables.SSL_CERT_FILE}"
+      ];
+    };
+
     ssh-agent-corp-keys =
       let
         skottyConfig = pkgs.locallib.secrets + /corp/skotty.yaml.sops;
@@ -160,6 +169,17 @@
   };
 
   local = lib.optionalAttrs (user.userkind == "corp") {
+    mcp-bridge = {
+      port = 32278;
+      package = pkgs.locallib.with_proxy {
+        pkg = pkgs.custom.mcp-bridge;
+        extraSecrets = [
+          (pkgs.locallib.secrets + /corp/env.sh.sops)
+          (pkgs.locallib.secrets + /corp/tokens.sh.sops)
+        ];
+      };
+    };
+
     home.file = {
       ".".source = ./configs;
       ".itsme/allCAs.pem".source = pkgs.corp.ca-bundle;
@@ -180,6 +200,19 @@
         ../ai/codex.config.toml
         (pkgs.locallib.secrets + /corp/codex.config.toml.sops)
       ];
+
+      "${config.xdg.configHome}/mcp-bridge/servers.toml" = {
+        mode = "dict";
+        source = [
+          ../ai/configs/.config/mcp-bridge/servers.toml
+          (pkgs.locallib.secrets + /corp/codex.config.toml.sops)
+        ];
+        clearTarget = true;
+        readOnlyTarget = true;
+        service-name = "merge-mcp-bridge";
+        before = [ "mcp-bridge.service" ];
+        requiredBy = [ "mcp-bridge.service" ];
+      };
 
       "${config.home.homeDirectory}/.skotty/config.yaml" = {
         # After reinstall, run `skotty renew --fetch-only && skotty renew` to restore runtime state.

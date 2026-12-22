@@ -47,9 +47,11 @@ in
   };
 
   local = {
-    merge-config.file."${config.home.homeDirectory}/.codex/config.toml" = {
-      mode = "dict";
-      source = ./codex.config.toml;
+    merge-config.file = {
+      "${config.home.homeDirectory}/.codex/config.toml" = {
+        mode = "dict";
+        source = ./codex.config.toml;
+      };
     };
 
     home.file = {

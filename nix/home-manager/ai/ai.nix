@@ -6,6 +6,7 @@ let
   skills = {
     ast-grep = "${pkgs.custom.ast-grep-skill}/share/skills/ast-grep";
     ast-grep-outline = "${pkgs.custom.ast-grep-skill}/share/skills/ast-grep-outline";
+    commit-message = ./skills/commit-message;
     complex-development = ./skills/complex-development;
     human-in-the-way = ./skills/human-in-the-way;
     playwright-cli = "${pkgs.custom.playwright-cli}/share/skills/playwright-cli";

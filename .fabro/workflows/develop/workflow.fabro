@@ -1,0 +1,204 @@
+digraph Develop {
+    graph [
+        goal="Develop one task with sequential review",
+        rankdir=LR,
+        on_failure="exit",
+        default_fidelity="full",
+        max_node_visits=24,
+        model_stylesheet="
+            .astra { provider: openai-codex; model: gpt-6-astra; speed: fast; }
+            .luna { provider: openai-codex; model: gpt-6-luna-review; speed: fast; }
+            .sol { provider: openai-codex; model: gpt-6.2-sol-review; }
+            .fast { speed: fast; }
+        "
+    ]
+
+    start [shape=Mdiamond, label="Start"]
+    exit [shape=Msquare, label="Done"]
+    stop [label="Stop without delivery", script="echo 'Workflow stopped without an approved result.' >&2; exit 1"]
+    check_target [label="Check local target", script="bash .fabro/workflows/develop/review.sh start {{ inputs.task }} {{ inputs.source }}"]
+
+    discuss [
+        label="Architect: discuss the design", class="astra", permissions="read-only",
+        thread_id="architect", prompt="@prompts/discuss.md"
+    ]
+    discussion_gate [shape=hexagon, label="Reply to continue the discussion or request a complete specification"]
+    reply [
+        label="Record discussion turn", script="python3 .fabro/workflows/develop/gate.py record Architect",
+        stdin_source="context.response.discuss"
+    ]
+    prepare [
+        label="Record design for drafting", script="python3 .fabro/workflows/develop/gate.py record Architect",
+        stdin_source="context.response.discuss"
+    ]
+    architect [
+        label="Architect: draft the specification", class="astra", permissions="read-only",
+        thread_id="architect", prompt="@prompts/architect.md"
+    ]
+    assess [
+        label="Architect: resolve escalation", class="astra", permissions="read-only", thread_id="architect",
+        prompt="@prompts/assess.md", output_schema="routing", output_retries=2
+    ]
+    spec_gate [shape=hexagon, label="Approve the proposed spec or reply with feedback"]
+    draft [
+        label="Record proposed spec", script="python3 .fabro/workflows/develop/gate.py record Architect",
+        stdin_source="context.response.architect"
+    ]
+    feedback [
+        label="Record human feedback", script="python3 .fabro/workflows/develop/gate.py record User",
+        stdin_source="context.human.gate.text"
+    ]
+    save_spec [
+        label="Commit approved spec",
+        script="bash .fabro/workflows/develop/review.sh approve {{ inputs.task }}",
+        stdin_source="context.response.architect", output_schema="routing"
+    ]
+
+    plan [label="Developer: plan implementation", class="astra", thread_id="developer", prompt="@prompts/plan.md"]
+    planned [
+        label="Validate initial DAG", output_schema="routing",
+        script="python3 .fabro/workflows/develop/gate.py planned 2>.git/fabro/validation.log"
+    ]
+    budget [
+        label="Architect: review node budget", class="astra", permissions="read-only", thread_id="architect",
+        prompt="@prompts/budget.md"
+    ]
+    save_budget [
+        label="Record budget decision", script="python3 .fabro/workflows/develop/gate.py budget",
+        stdin_source="context.response.budget", output_schema="routing"
+    ]
+    implement [
+        label="Developer: implement or revise", class="astra", thread_id="developer", prompt="@prompts/developer.md",
+        output_schema="routing", output_retries=2
+    ]
+    submit [
+        label="Validate series", output_schema="routing", timeout="1h",
+        stdin_source="context.response.implement",
+        script="python3 .fabro/workflows/develop/gate.py submit 2>.git/fabro/validation.log"
+    ]
+    dispute [
+        label="Check disputed revision", timeout="1h",
+        script="python3 .fabro/workflows/develop/gate.py dispute 2>.git/fabro/validation.log",
+        stdin_source="context.counterargument", output_schema="routing"
+    ]
+    finding [
+        label="Check for repeated findings", script="python3 .fabro/workflows/develop/gate.py finding",
+        stdin_source="context.review_feedback", output_schema="routing"
+    ]
+    escalation [
+        label="Record reviewer escalation", script="python3 .fabro/workflows/develop/gate.py message review_feedback",
+        stdin_source="context.review_feedback"
+    ]
+    request [
+        label="Record Developer escalation", script="python3 .fabro/workflows/develop/gate.py message developer_request",
+        stdin_source="context.developer_request"
+    ]
+    growth [
+        label="Record budget request", script="python3 .fabro/workflows/develop/gate.py message developer_request",
+        stdin_source="context.developer_request"
+    ]
+    ruling [
+        label="Record ruling", script="python3 .fabro/workflows/develop/gate.py message architect_guidance",
+        stdin_source="context.architect_guidance"
+    ]
+    amendment [
+        label="Record amendment request", script="python3 .fabro/workflows/develop/gate.py message architect_guidance",
+        stdin_source="context.architect_guidance"
+    ]
+
+    style_snapshot [
+        label="Prepare style review", output_schema="routing",
+        script="python3 .fabro/workflows/develop/gate.py review style"
+    ]
+    spec_snapshot [
+        label="Prepare spec review", output_schema="routing",
+        script="python3 .fabro/workflows/develop/gate.py review spec"
+    ]
+    design_snapshot [
+        label="Prepare design review", output_schema="routing",
+        script="python3 .fabro/workflows/develop/gate.py review design"
+    ]
+    style_review [
+        label="Code style reviewer", class="luna", permissions="read-only",
+        thread_id="style", prompt="@prompts/style.md", output_schema="routing", output_retries=2
+    ]
+    spec_review [
+        label="Spec reviewer", class="sol,fast", permissions="read-only",
+        thread_id="spec", prompt="@prompts/spec.md", output_schema="routing", output_retries=2
+    ]
+    design_review [
+        label="Design reviewer", class="sol", permissions="read-only",
+        thread_id="design", prompt="@prompts/design.md", output_schema="routing", output_retries=2
+    ]
+    summarize [label="Architect: summarize", class="astra", permissions="read-only", thread_id="architect", prompt="@prompts/summary.md"]
+    deliver [label="Create local result branch", script="bash .fabro/workflows/develop/review.sh deliver {{ inputs.task }} {{ inputs.source }}"]
+
+    start -> check_target -> discuss -> discussion_gate
+    discussion_gate -> reply [freeform=true]
+    reply -> feedback -> discuss
+    discussion_gate -> prepare [label="[P] Prepare the specification"]
+    prepare -> architect -> spec_gate
+    discussion_gate -> stop [label="[S] Stop"]
+    spec_gate -> save_spec [label="[A] Approve this spec"]
+    spec_gate -> draft [freeform=true]
+    draft -> feedback
+    spec_gate -> stop [label="[S] Stop"]
+    save_spec -> plan [condition="outcome=succeeded && preferred_label=Plan"]
+    save_spec -> architect [condition="outcome=succeeded && preferred_label=Revise"]
+    save_spec -> stop
+    plan -> planned
+    planned -> implement [condition="outcome=succeeded && preferred_label=Ready"]
+    planned -> plan [condition="outcome=succeeded && preferred_label=Repair"]
+    planned -> budget [condition="outcome=succeeded && preferred_label=Budget"]
+    planned -> stop
+    budget -> save_budget -> implement
+
+    implement -> submit [condition="outcome=succeeded && preferred_label=Ready"]
+    implement -> dispute [condition="outcome=succeeded && preferred_label=Disagree && context.counterargument"]
+    implement -> request [condition="outcome=succeeded && preferred_label=Escalate && context.developer_request"]
+    implement -> growth [condition="outcome=succeeded && preferred_label=Budget && context.developer_request"]
+    request -> assess
+    growth -> budget
+    implement -> stop
+    submit -> style_snapshot [condition="outcome=succeeded && preferred_label=Style"]
+    submit -> implement [condition="outcome=succeeded && preferred_label=Repair"]
+    submit -> budget [condition="outcome=succeeded && preferred_label=Budget"]
+    submit -> stop
+    dispute -> style_snapshot [condition="outcome=succeeded && preferred_label=Style"]
+    dispute -> spec_snapshot [condition="outcome=succeeded && preferred_label=Spec"]
+    dispute -> design_snapshot [condition="outcome=succeeded && preferred_label=Design"]
+    dispute -> implement [condition="outcome=succeeded && preferred_label=Repair"]
+    dispute -> budget [condition="outcome=succeeded && preferred_label=Budget"]
+    dispute -> stop
+
+    style_snapshot -> style_review
+    style_review -> spec_snapshot [condition="outcome=succeeded && preferred_label=Approve"]
+    style_review -> finding [condition="outcome=succeeded && preferred_label=Fix && context.review_feedback"]
+    style_review -> escalation [condition="outcome=succeeded && preferred_label=Escalate && context.review_feedback"]
+    style_review -> stop
+
+    spec_snapshot -> spec_review
+    spec_review -> design_snapshot [condition="outcome=succeeded && preferred_label=Approve"]
+    spec_review -> finding [condition="outcome=succeeded && preferred_label=Fix && context.review_feedback && !context.counterargument"]
+    spec_review -> escalation [condition="outcome=succeeded && preferred_label=Fix && context.review_feedback && context.counterargument"]
+    spec_review -> escalation [condition="outcome=succeeded && preferred_label=Escalate && context.review_feedback"]
+    spec_review -> stop
+
+    design_snapshot -> design_review
+    design_review -> summarize [condition="outcome=succeeded && preferred_label=Approve"]
+    design_review -> finding [condition="outcome=succeeded && preferred_label=Fix && context.review_feedback && !context.counterargument"]
+    design_review -> escalation [condition="outcome=succeeded && preferred_label=Fix && context.review_feedback && context.counterargument"]
+    design_review -> escalation [condition="outcome=succeeded && preferred_label=Escalate && context.review_feedback"]
+    design_review -> stop
+
+    finding -> implement [condition="outcome=succeeded && preferred_label=Respond"]
+    finding -> assess [condition="outcome=succeeded && preferred_label=Arbitrate"]
+    finding -> stop
+    escalation -> assess
+    assess -> ruling [condition="outcome=succeeded && preferred_label=Reject && context.architect_guidance"]
+    assess -> amendment [condition="outcome=succeeded && preferred_label=Discuss && context.architect_guidance"]
+    ruling -> implement
+    amendment -> discuss
+    assess -> stop
+    summarize -> deliver -> exit
+}

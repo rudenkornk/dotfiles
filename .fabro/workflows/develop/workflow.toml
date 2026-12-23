@@ -1,0 +1,25 @@
+_version = 1
+
+[workflow]
+graph = "workflow.fabro"
+
+[run.model]
+provider = "openai-codex"
+name = "gpt-6.2-sol"
+
+[run.clone]
+depth = 0
+
+[run.artifacts]
+include = ["__artifacts/fabro/plan.json", "__artifacts/fabro/plan.md"]
+
+[run.run_branch]
+enabled = false
+push = false
+
+[run.pull_request]
+enabled = false
+
+[run.inputs]
+task = ""
+source = ""

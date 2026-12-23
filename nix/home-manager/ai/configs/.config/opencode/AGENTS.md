@@ -85,28 +85,19 @@ Unless the user specifies a different scope, this permission applies only to the
 Within that scope, make reasonable decisions and summarize consequential choices in the final report.
 Return to the default review requirement for the next task.
 
-# Implementation Scope and Complexity
+# Solution Design
 
-Prefer the most straightforward implementation for the current task if it fits architecture of the project.
-Smaller implementations are easier to review, maintain, and integrate with existing code.
+Prefer the simplest solution that meets the agreed requirements and fits the project's architecture.
+For existing code, first consider changing configuration, adding a parameter, or using an existing extension point.
+For new code, start with a direct implementation for the current inputs and callers.
 
-1. Recommend small behavioral compromises when avoiding them requires substantially more complexity.
-1. Some small hacks, workarounds or wiring are acceptable
-   when they are clearly isolated and do not hurt the overall architecture.
+Recommend a small behavioral compromise, such as retaining an upstream limitation,
+when avoiding it would add disproportionate complexity.
+Explain the impact and apply the usual decision review rules.
 
-Basically when choosing this path, you should clearly answer these questions:
-
-- Does it introduce hacks/wiring/workarounds hurting overall architecture?
-  Especially pay attention to the wiring part.
-  I do not like when implementing a feature requires several layers of this feature-specific wiring in the codebase.
-  Such case usually requires proper design phase with generalized solution.
-- Do behavioral compromises are too large to be acceptable for the task?
-
-## Typical examples of straightforward implementations
-
-- For existing code, first consider changing configuration, adding a parameter, or using an existing extension point.
-- For new code, start with a direct implementation for the current inputs and callers.
-- Implementation retaining an existing upstream limitation.
+Small workarounds are acceptable when they stay isolated and preserve the surrounding architecture.
+If a feature needs several layers of feature-specific wiring, look for a more general design
+that keeps those details local to the component responsible for the behavior.
 
 ## Let simple utilities fail naturally
 
@@ -114,25 +105,31 @@ For internal utilities and configuration glue, prefer exceptions or panics when 
 Ask about failure behavior only when it meets the same threshold for review as any other decision.
 Use the caller's established preconditions and the underlying API's error behavior.
 
-# Implementation Planning and Commit History
+# Implementation Planning
 
-Clear, straightforward Git history is a primary deliverable, alongside clear code.
-Apply this workflow proactively, without waiting for the user to request decomposition or commits.
-The simplicity rules above apply to every stage.
+Inspect the existing implementation first.
+Before presenting a plan or editing code, plan the commit sequence if any of the following applies:
 
-## Plan the commit sequence first
+- The solution requires architectural design.
+- The work has independently reviewable stages, such as preparing an extension point and then using it.
+- The work would be difficult to review as a single patch.
 
-Before presenting a nontrivial implementation plan or editing code, inspect the existing implementation
-and consider the following stages in order.
-The initial plan must identify the applicable stages and intended commit boundaries.
+Otherwise, make one focused change.
+Reassess during implementation if the design, scope, or dependencies change.
+
+## Plan the commit sequence
+
+For architectural changes, first identify which components should own the behavior and how they should interact.
+Check the proposed interfaces against actual callers.
+
+Consider the following stages in order, applying the solution design principles at each stage.
+In the initial plan, identify the applicable stages, intended commit boundaries, and how to verify each step.
 
 1. Structural refactoring.
 
-   Move, rename, or reorganize existing code without changing functionality or behavior.
+   Move, rename, or reorganize existing code without changing behavior.
    Put necessary formatting and indentation changes here.
    Keep this mechanical and easy to verify for equivalence.
-
-   Commit this separately before introducing supporting functionality or the feature.
    Purely mechanical changes are not limited by size.
 
 1. Supporting functionality.
@@ -140,9 +137,6 @@ The initial plan must identify the applicable stages and intended commit boundar
    Add or adapt the small helpers, parameters, or extension points needed by the feature.
    Adopt them in existing code where appropriate before introducing the feature itself.
    Add tests, logging, or other supporting work only where independently justified.
-
-   Keep this separate from structural cleanup and actual feature behavior.
-   This stage may contain several commits, each coherent and independently verifiable.
 
 1. Feature implementation.
 
@@ -156,9 +150,8 @@ The initial plan must identify the applicable stages and intended commit boundar
 1. Integration.
 
    Apply or enable the feature in existing callers and configurations.
-   Keep this separate from implementing the feature when there is a meaningful integration step.
 
-Each applicable stage must form a separate commit or coherent sequence of commits.
+Give each applicable stage its own commit or coherent sequence of independently verifiable commits.
 Skip stages that have no useful work.
 Do not invent abstractions, introduce unnecessary helpers, or split a trivial change merely to fill these stages.
 
@@ -170,46 +163,44 @@ Supporting functionality at one level may be a feature requiring its own prepara
 Revisit the decomposition when implementation reveals a missed dependency or an incorrect earlier decision.
 Do not wait until the end of the task or until the user asks to organize the history.
 
-## Commit completed work
+# Git History Management
 
+Clear Git history is a primary deliverable alongside clear code.
 This is a standing explicit request to create commits for completed implementation work,
 unless the user requests otherwise or the active mode forbids modifications.
 
-Create commits at the planned boundaries.
-Keep intermediate commits usable and each patch focused on one responsibility.
+Commit at the planned boundaries, keeping each commit usable and focused on one responsibility.
 Stage only changes belonging to the task and follow the commit-message rules below.
-
-Run checks appropriate to each stage.
+Run the appropriate checks for each change.
 Complete repository-specific validation before finishing the series.
+Pushing, including force-pushing rewritten history, requires an explicit user request.
 
 ## Maintain a coherent history
 
 You MUST actively maintain a coherent commit sequence for work created during the current session and task.
 Rewriting those commits is explicitly authorized and expected; do not ask for additional permission.
 
-Fixes, missed changes, and minor improvements to work already committed during this session
-MUST normally be incorporated into the relevant existing commit rather than appended as separate commits.
-Amend or squash the correction into that commit and replay subsequent eligible commits as needed.
-Create a separate commit when the change represents distinct functionality or an independently meaningful step.
+Normally fold fixes, missed changes, minor improvements, and requested refinements into the relevant task commit.
+Amend that commit or squash the correction into it, replaying subsequent eligible commits as needed.
 Temporary fixup commits are allowed, but MUST be folded into their target commits before the final report.
 
-User-requested corrections, simplifications, and refinements of the active task normally belong in its existing commits.
-Behavior changes may be folded into existing commits or recorded in new commits.
-When unsure which is appropriate, explicitly ask the user for clarification before committing.
+Create a separate commit for distinct functionality or an independently meaningful step.
+If unsure whether a behavior change belongs in an existing commit or a new one, ask the user before committing.
 
+## Rewrite history safely
+
+Only rewrite commits from the current session and task unless the user explicitly authorizes a broader rewrite.
 Do not create backup branches during the session.
+Preserve any uncommitted work throughout rewriting.
+
 Immediately before the first history rewrite, record the full HEAD commit hash in the session context.
 Keep this original hash unchanged across all subsequent rewrites.
 Appending commits does not count as rewriting history and does not trigger this requirement.
+
+Review the resulting commit sequence and final diff, and rerun affected checks after rewriting.
 If history was rewritten, include exactly this one original hash in the final report,
 labelled "HEAD before the first rewrite".
 Do not report intermediate pre-rewrite hashes.
-Preserve any uncommitted work throughout rewriting.
-
-Do not rewrite commits that predate the current session or belong to another task, unless the user explicitly allowed it.
-Review the resulting commit sequence and final diff, and rerun affected checks after rewriting.
-
-Pushing, including force-pushing rewritten history, requires an explicit user request.
 
 # Task Progress
 

@@ -5,6 +5,14 @@
 This repository defines a reproducible NixOS and Home Manager setup through Nix flakes.
 It includes a Python CLI, Neovim (LazyVim), tmux, fish, and development toolchains.
 
+## Backward Compatibility and Migration
+
+Design the repository as if the desired solution had been in place from the start.
+Update callers and configurations directly.
+Do not keep obsolete interfaces, compatibility layers, or migration code for earlier versions of this repository.
+One-time manual changes to files in the user's home directory are acceptable.
+Report any required manual steps to the user.
+
 # Development and Validation
 
 ## Command Execution

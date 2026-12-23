@@ -10,6 +10,7 @@ let
     human-in-the-way = ./skills/human-in-the-way;
     playwright-cli = "${pkgs.custom.playwright-cli}/share/skills/playwright-cli";
     teacher = ./skills/teacher;
+    writing-style = ./skills/writing-style;
   };
 in
 {

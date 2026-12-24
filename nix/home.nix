@@ -64,6 +64,7 @@
   imports = [
     ./modules/home/home-manager.nix
     ./modules/merge-config/home-manager.nix
+    ./modules/reverse-proxy/home-manager.nix
     ./modules/secrets/home-manager.nix
   ]
   # We cannot use `pkgs.locallib.get_modules2` in `imports`, because it will result in

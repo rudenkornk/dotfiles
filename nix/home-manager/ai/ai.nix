@@ -4,6 +4,7 @@
 
 let
   skills = {
+    architect = ./skills/architect;
     ast-grep = "${pkgs.custom.ast-grep-skill}/share/skills/ast-grep";
     ast-grep-outline = "${pkgs.custom.ast-grep-skill}/share/skills/ast-grep-outline";
     commit-message = ./skills/commit-message;

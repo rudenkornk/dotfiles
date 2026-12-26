@@ -188,6 +188,31 @@
     },
   },
   "providers": {
-    "openai": {},
+    "openai": {
+      "models": {
+        "gpt-6.3-astra": { "limit": { "context": 1000000, "input": 872000 } },
+        "gpt-6.3-astra-fast": {
+          "limit": { "context": 1000000, "input": 872000 },
+        },
+        "gpt-6.2-sol": { "limit": { "context": 1000000, "input": 872000 } },
+        "gpt-6.2-sol-fast": {
+          "limit": { "context": 1000000, "input": 872000 },
+        },
+        "gpt-6.2-sol-ultrafast": {
+          "limit": { "context": 1000000, "input": 872000 },
+        },
+        "gpt-6.1-sol": { "limit": { "context": 1000000, "input": 872000 } },
+        "gpt-6.1-sol-fast": {
+          "limit": { "context": 1000000, "input": 872000 },
+        },
+        "gpt-6.1-sol-ultrafast": {
+          "limit": { "context": 1000000, "input": 872000 },
+        },
+        "gpt-6-sol": { "limit": { "context": 1000000, "input": 872000 } },
+        "gpt-6-sol-fast": { "limit": { "context": 1000000, "input": 872000 } },
+        "gpt-6-luna": { "limit": { "context": 1000000, "input": 872000 } },
+        "gpt-6-luna-fast": { "limit": { "context": 1000000, "input": 872000 } },
+      },
+    },
   },
 }

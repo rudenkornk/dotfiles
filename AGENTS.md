@@ -57,6 +57,8 @@ Use this documented workaround rather than investigating alternatives.
 
 - Keep system configuration under `nix/`, the source root for the system configuration apart from `flake.nix` and
   `flake.lock`. Reserve `dotfiles_py/data/` for data belonging to the repository management CLI itself.
+- Use nested attribute sets for common option groups near the module root, even when they contain only one entry.
+  More specific settings can use dot syntax, as in `xdg = { configFile = { "app/file".text = value; }; };`.
 - Resolve repository configuration paths through the existing CLI wiring, passing paths or the loaded configuration
   to target functions rather than deriving paths from installed Python module locations or hardcoding absolute paths.
 - Prefer lightweight existing tools for latency-sensitive shell utilities. Reference scripts and dependencies directly
